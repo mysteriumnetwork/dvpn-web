@@ -117,7 +117,8 @@ const startContinuouslyUpdatingFees = async () => {
     } = response
     const staleInMs = new Date(validUntil).getTime() - new Date(serverTime).getTime()
     store.dispatch(updateFeesStore(response))
-    setTimeout(() => startContinuouslyUpdatingFees(), staleInMs - SECOND * 10)
+    const refreshInMs = Number.isFinite(staleInMs) ? Math.max(staleInMs - SECOND * 10, SECOND * 10) : SECOND * 10
+    setTimeout(() => startContinuouslyUpdatingFees(), refreshInMs)
   } catch (ignored: any) {
     setTimeout(() => startContinuouslyUpdatingFees(), SECOND * 10)
   }

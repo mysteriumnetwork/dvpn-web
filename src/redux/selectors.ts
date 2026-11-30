@@ -5,13 +5,14 @@
  * LICENSE file in the root directory of this source tree.
  */
 import { ChainSummary, FeesResponse, Identity, IdentityRef } from 'mysterium-vpn-js'
+import _ from 'lodash'
 import { Config } from 'mysterium-vpn-js'
+import { createSelector } from '@reduxjs/toolkit'
+import termsPackageJson from '@mysteriumnetwork/terms/package.json'
+import identities from '../commons/identities'
 import { IDENTITY_EMPTY } from '../constants/instances'
 import { AppState, Auth, Onboarding, Terms } from './app.slice'
 import { SSEState } from './sse.slice'
-import _ from 'lodash'
-import termsPackageJson from '@mysteriumnetwork/terms/package.json'
-import identities from '../commons/identities'
 
 interface RootState {
   app: AppState
@@ -24,9 +25,16 @@ const currentIdentityFromSSE = (identityRef?: IdentityRef, identities?: Identity
   return _.head(result)
 }
 
+// Every SSE state event replaces the whole appState, so the identity found in it is a new object even when
+// nothing about it changed. Keep returning the previous object while the content is equal, so components
+// selecting the identity don't re-render on unrelated node events (sessions, stats, ...).
+let lastIdentity: Identity = IDENTITY_EMPTY
 const currentIdentity = ({ app, sse }: RootState): Identity => {
-  const identity = currentIdentityFromSSE(app.currentIdentityRef, sse.appState?.identities)
-  return identity || IDENTITY_EMPTY
+  const identity = currentIdentityFromSSE(app.currentIdentityRef, sse.appState?.identities) || IDENTITY_EMPTY
+  if (!_.isEqual(identity, lastIdentity)) {
+    lastIdentity = identity
+  }
+  return lastIdentity
 }
 
 const fees = ({ app }: RootState): FeesResponse => app.fees
@@ -52,7 +60,10 @@ const buildOnBoarding = (auth: Auth, terms: Terms, currentIdentity: Identity): O
   return onBoarding
 }
 
-const onBoarding = ({ app, sse }: RootState) => buildOnBoarding(app.auth, app.terms, currentIdentity({ app, sse }))
+const onBoarding = createSelector(
+  [({ app }: RootState) => app.auth, ({ app }: RootState) => app.terms, currentIdentity],
+  buildOnBoarding,
+)
 
 const liveSessions = ({ sse }: RootState) => sse.appState?.sessions || []
 
