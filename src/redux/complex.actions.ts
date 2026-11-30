@@ -95,6 +95,7 @@ const loadAppStateAfterAuthenticationAsync = async ({ isDefaultPassword }: { isD
 }
 
 const logout = async () => {
+  stopUpdatingFees()
   await api.authLogout()
 
   store.dispatch(updateLoadingStore(true))
@@ -105,22 +106,50 @@ const logout = async () => {
 }
 const SECOND = 1000
 
+const MIN_FEES_REFRESH_MS = SECOND * 10
+const MAX_FEES_REFRESH_MS = SECOND * 60 * 60
+
+// Only one fee polling chain may run: each start/stop bumps the chain id, and a chain whose id is no longer
+// current (including one with a request still in flight) stops instead of scheduling its next poll.
+let feesChainId = 0
+let feesTimer: ReturnType<typeof setTimeout> | undefined
+
+const stopUpdatingFees = () => {
+  feesChainId++
+  clearTimeout(feesTimer)
+  feesTimer = undefined
+}
+
 const startContinuouslyUpdatingFees = async () => {
-  if (!store.getState().app.auth.authenticated) {
+  stopUpdatingFees()
+  await pollFees(feesChainId)
+}
+
+const pollFees = async (chainId: number) => {
+  if (chainId !== feesChainId || !store.getState().app.auth.authenticated) {
     return
   }
+  let refreshInMs = MIN_FEES_REFRESH_MS
   try {
     const response = await api.transactorFeesV2()
+    if (chainId !== feesChainId) {
+      return
+    }
     const {
       current: { validUntil },
       serverTime,
     } = response
     const staleInMs = new Date(validUntil).getTime() - new Date(serverTime).getTime()
     store.dispatch(updateFeesStore(response))
-    const refreshInMs = Number.isFinite(staleInMs) ? Math.max(staleInMs - SECOND * 10, SECOND * 10) : SECOND * 10
-    setTimeout(() => startContinuouslyUpdatingFees(), refreshInMs)
+    // Refresh 10s before the fees go stale, within [MIN, MAX]
+    if (Number.isFinite(staleInMs)) {
+      refreshInMs = Math.min(Math.max(staleInMs - SECOND * 10, MIN_FEES_REFRESH_MS), MAX_FEES_REFRESH_MS)
+    }
   } catch (ignored: any) {
-    setTimeout(() => startContinuouslyUpdatingFees(), SECOND * 10)
+    // retry after MIN_FEES_REFRESH_MS
+  }
+  if (chainId === feesChainId) {
+    feesTimer = setTimeout(() => pollFees(chainId), refreshInMs)
   }
 }
 const loadUIFeaturesBeforeAuthentificationAsync = async () => {
