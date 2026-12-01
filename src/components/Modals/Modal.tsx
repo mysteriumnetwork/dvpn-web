@@ -65,6 +65,7 @@ export const Modal = ({
                   />
                 </div>
               )}
+              {!dismissible && <div className="absolute top-[18px] right-3.5 h-10 w-28 bg-white md:hidden" />}
               {loading && (
                 <div className="absolute inset-x-0 bottom-0 top-[76px] z-10 flex items-center justify-center bg-light-main/40 md:top-0 md:rounded-3xl">
                   <Spinner size="3xl" />
