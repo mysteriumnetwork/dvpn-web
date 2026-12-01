@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import { CircularSpinner } from '../../../../../../../components/CircularSpinner/CircularSpinner'
+import Spinner from '../../../../../../../components/Spinner/Spinner'
 import { ReactComponent as Icon } from '../../../../../../../assets/images/check.svg'
 import { Button } from '../../../../../../../components/Buttons/Button'
 import { gatewayDescriptor } from '../../../gateways'
@@ -31,7 +31,7 @@ const PaymentInProgress = ({
     <div className="flex w-full flex-col gap-3 rounded-lg border border-primary bg-pink-125 px-4 py-3 text-light-main">
       <div className="flex justify-between">
         <div className="text-[14px] font-bold text-primary">Payment in progress</div>
-        <CircularSpinner className="size-5 min-w-5" />
+        <Spinner size="lg" />
       </div>
       <div className="text-[12px] leading-[18px]">
         Complete the payment in the {name} window that opened. Closed it or ran into a problem? Reopen it and try again.

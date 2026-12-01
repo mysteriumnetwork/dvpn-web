@@ -8,7 +8,7 @@ import { ReactNode } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { XIcon } from '../Icons/Icons'
 import { useKeyAction, useScrollLock } from '../../commons/hooks'
-import { CircularSpinner } from '../CircularSpinner/CircularSpinner'
+import Spinner from '../Spinner/Spinner'
 
 type Size = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -67,7 +67,7 @@ export const Modal = ({
               )}
               {loading && (
                 <div className="absolute inset-x-0 bottom-0 top-[76px] z-10 flex items-center justify-center bg-light-main/40 md:top-0 md:rounded-3xl">
-                  <CircularSpinner className="size-[50px] border-white border-t-light-main" />
+                  <Spinner size="3xl" />
                 </div>
               )}
               {title && <div className="text-2xl font-bold text-blue-850 mb-6">{title}</div>}

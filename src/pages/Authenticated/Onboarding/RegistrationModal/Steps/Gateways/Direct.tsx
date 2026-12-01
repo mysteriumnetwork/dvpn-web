@@ -12,7 +12,7 @@ import { selectors } from '../../../../../../redux/selectors'
 import { GatewayProps } from './types'
 import { useAppSelector } from '../../../../../../commons/hooks'
 import { Button } from '../../../../../../components/Buttons/Button'
-import { CircularSpinner } from '../../../../../../components/CircularSpinner/CircularSpinner'
+import Spinner from '../../../../../../components/Spinner/Spinner'
 import { gatewayDescriptor } from '../../gateways'
 import CopyToClipboard from '../../../../../../components/CopyToClipboard/CopyToClipboard'
 import { PAYOUT_GUIDE } from '../../../../../../constants/urls'
@@ -50,7 +50,7 @@ const Direct = ({ back, next, payments: { amountRequiredWei, isLoading } }: Gate
       {!isRegistrationFeeReceived && (
         <div className="flex min-h-[30px] items-center justify-center gap-[5px] text-center text-light-secondary mt-2.5 max-md:min-h-5 max-md:text-[12px] max-md:font-medium">
           <div className="shrink-0">
-            <CircularSpinner className="size-5 min-w-5" />
+            <Spinner size="lg" />
           </div>
           Wait for confirmation (might take couple of minutes)
         </div>

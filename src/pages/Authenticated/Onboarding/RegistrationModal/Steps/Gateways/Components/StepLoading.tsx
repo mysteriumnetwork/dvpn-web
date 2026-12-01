@@ -4,10 +4,10 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import { CircularSpinner } from '../../../../../../../components/CircularSpinner/CircularSpinner'
+import Spinner from '../../../../../../../components/Spinner/Spinner'
 
 export const StepLoading = () => (
   <div className="flex size-full min-h-[200px] items-center justify-center">
-    <CircularSpinner className="size-[50px]" />
+    <Spinner size="3xl" />
   </div>
 )
