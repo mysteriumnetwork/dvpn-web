@@ -64,7 +64,7 @@ const LoginPage = ({ onSuccess = () => {} }: Props) => {
   }
   return (
     <Form onSubmit={handleLogin}>
-      <div className="flex min-h-dvh w-full flex-col items-center justify-center bg-[#F6F6FA] p-[clamp(16px,4vw,40px)]">
+      <div className="flex min-h-dvh w-full flex-col items-center justify-center bg-white-110 p-[clamp(16px,4vw,40px)]">
         <div className="grid w-full max-w-[1100px] grid-cols-2 items-center gap-[clamp(24px,5vw,80px)] rounded-[clamp(20px,3vw,30px)] bg-white p-[clamp(20px,4vw,48px)] shadow-[0_4px_50px_rgba(0,0,0,0.09)] max-md:max-w-[520px] max-md:grid-cols-1 max-md:gap-4">
           <div className="flex min-w-0 items-center justify-center">
             <LoginLogo className={LOGO_CLASSES} />
@@ -72,8 +72,8 @@ const LoginPage = ({ onSuccess = () => {} }: Props) => {
           <div className="flex min-w-0 flex-col justify-center [container-type:inline-size]">
             <div className="mb-[clamp(16px,4vh,40px)] flex flex-col break-words">
               <h1 className={`${HEADING_CLASSES} text-primary`}>Welcome</h1>
-              <h1 className={`${HEADING_CLASSES} text-light-main`}>node runner!</h1>
-              <div className="mt-3 text-light-main">Welcome Back! Please enter your Node UI password.</div>
+              <h1 className={`${HEADING_CLASSES} text-purple-800`}>node runner!</h1>
+              <div className="mt-3 text-purple-800">Welcome Back! Please enter your Node UI password.</div>
             </div>
 
             <LabeledInput
@@ -84,7 +84,7 @@ const LoginPage = ({ onSuccess = () => {} }: Props) => {
               isError={inputError}
               value={password}
               onChange={handlePassword}
-              errorMessagePadding={false}
+              errorMessagePadding={!!error}
             />
 
             <div className="mt-2 flex justify-end">

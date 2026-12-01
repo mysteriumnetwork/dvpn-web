@@ -125,6 +125,7 @@ export const Button = ({
     ref={ref}
     type={type}
     onClick={!(disabled || loading) ? onClick : undefined}
+    disabled={disabled || loading}
     aria-disabled={disabled || loading}
     className={twMerge(
       'relative flex items-center justify-center font-bold border-solid box-border',

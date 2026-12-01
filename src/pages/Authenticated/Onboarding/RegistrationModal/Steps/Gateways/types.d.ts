@@ -19,4 +19,5 @@ export type GatewayProps = {
   back?: () => void
   next?: () => void
   selectGateway?: (gateway: string) => void
+  availableGateways: string[]
 }

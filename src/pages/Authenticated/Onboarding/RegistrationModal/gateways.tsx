@@ -11,7 +11,7 @@ import { ReactComponent as PayPalSVG } from '../../../../assets/images/onboardin
 import { ReactComponent as StripeSVG } from '../../../../assets/images/onboarding/strip.svg'
 
 export const ILLUSTRATION_CLASSES =
-  'h-auto w-[500px] max-w-full max-md:h-[180px] max-md:w-[400px] [&>rect]:fill-[#F6F6F6]'
+  'h-auto w-[500px] max-w-full max-md:h-[180px] max-md:w-[400px] [&>rect]:fill-white-110'
 
 const Direct = () => <DirectSVG className={ILLUSTRATION_CLASSES} />
 const PayPal = () => <PayPalSVG className={ILLUSTRATION_CLASSES} />
@@ -86,8 +86,15 @@ export const gatewayDescriptor = (gatewayName: string): GatewayDescriptor => {
  * The payment backend allows one registration top-up order per identity.
  * Returns the unfinished card/PayPal order (if any) that blocks starting a payment with another gateway.
  */
-export const findUnfinishedOrder = (orders: PaymentOrder[], exceptGateway?: string): PaymentOrder | undefined =>
+export const findUnfinishedOrder = (
+  orders: PaymentOrder[],
+  availableGateways: string[],
+  exceptGateway?: string,
+): PaymentOrder | undefined =>
   orders.find(
     (o) =>
-      o.status === 'new' && o.gatewayName !== exceptGateway && gatewayDescriptor(o.gatewayName).component === 'Gateway',
+      o.status === 'new' &&
+      o.gatewayName !== exceptGateway &&
+      availableGateways.includes(o.gatewayName) &&
+      gatewayDescriptor(o.gatewayName).component === 'Gateway',
   )

@@ -13,7 +13,7 @@ export const Welcome = () => {
       <LogoDarkIcon className="size-12 md:size-16" />
       <div className="flex flex-col">
         <h1 className="text-center text-[40px] text-primary max-md:text-[30px] max-[300px]:text-[20px]">Welcome</h1>
-        <h1 className="mt-0 text-center text-[30px] text-light-main max-md:text-[26px]">Node runner!</h1>
+        <h1 className="mt-0 text-center text-[30px] text-purple-800 max-md:text-[26px]">Node runner!</h1>
         <div className="mt-2.5 text-center text-[18px] font-normal text-primaryLight">Let's get you up and running</div>
       </div>
     </div>

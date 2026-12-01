@@ -53,9 +53,9 @@ export const InvoiceLink = ({ identity, isCompleted }: { identity: string; isCom
     <a
       download={name}
       href={url}
-      className="mt-3 flex items-center justify-center gap-[5px] self-center text-[#5BB1EF] no-underline max-md:text-[12px] max-md:font-medium"
+      className="mt-3 flex items-center justify-center gap-[5px] self-center text-blue-325 no-underline max-md:text-[12px] max-md:font-medium"
     >
-      <Icon className="mb-0.5 [&_#inner]:fill-[#5BB1EF]" /> Download Invoice
+      <Icon className="mb-0.5 [&_#inner]:fill-blue-325" /> Download Invoice
     </a>
   )
 }

@@ -28,31 +28,29 @@ const Error = ({ code, message, tag, createdAt }: ErrorEntry) => {
 
   return (
     <div
-      className={`${uid} flex w-[400px] cursor-pointer rounded-[20px] bg-[#F6F6FA] p-5 hover:bg-purple-300`}
+      className={`${uid} flex w-[400px] cursor-pointer rounded-[20px] bg-white-110 p-5 hover:bg-purple-300`}
       onClick={() => toasts.toastSuccess('Copied to Clipboard')}
       data-clipboard-text={copyText}
     >
       <div className="flex w-full flex-col items-start justify-start gap-[15px]">
         <div className="flex w-full justify-between gap-[50px]">
           <div className="flex w-full flex-col items-start justify-start gap-[15px]">
-            <div className="text-light-main">Time:</div>
-            <div className="text-[12px] text-light-secondary">
-              {dates.date2human(new Date(createdAt).toISOString())}
-            </div>
+            <div className="text-purple-800">Time:</div>
+            <div className="text-[12px] text-purple-500">{dates.date2human(new Date(createdAt).toISOString())}</div>
           </div>
           <div className="flex w-full flex-col items-start justify-start gap-[15px]">
-            <div className="text-light-main">Error code:</div>
-            <div className="text-[12px] text-light-secondary">{code}</div>
+            <div className="text-purple-800">Error code:</div>
+            <div className="text-[12px] text-purple-500">{code}</div>
           </div>
         </div>
         <div className="flex w-full justify-between gap-[50px]">
           <div className="flex w-full flex-col items-start justify-start gap-[15px]">
-            <div className="text-light-main">Error tag:</div>
-            <div className="text-[12px] text-light-secondary">{tag}</div>
+            <div className="text-purple-800">Error tag:</div>
+            <div className="text-[12px] text-purple-500">{tag}</div>
           </div>
           <div className="flex w-full flex-col items-start justify-start gap-[15px]">
-            <div className="text-light-main">Error message:</div>
-            <div className="text-[12px] text-light-secondary">{message}</div>
+            <div className="text-purple-800">Error message:</div>
+            <div className="text-[12px] text-purple-500">{message}</div>
           </div>
         </div>
       </div>

@@ -108,7 +108,7 @@ export const PasswordResetPage = () => {
                 value={state.password}
                 onChange={handlePassword}
                 disabled={loading}
-                errorMessagePadding={false}
+                errorMessagePadding={!!state.passwordError}
               />
               <LabeledInput
                 errorMessage={state.passwordError}
@@ -119,7 +119,7 @@ export const PasswordResetPage = () => {
                 value={state.confirmPassword}
                 onChange={handleConfirmPassword}
                 disabled={loading}
-                errorMessagePadding={false}
+                errorMessagePadding={!!state.passwordError}
               />
             </div>
             <Button loading={loading} type="submit" fluid className="md:max-w-72" label="CONFIRM" />

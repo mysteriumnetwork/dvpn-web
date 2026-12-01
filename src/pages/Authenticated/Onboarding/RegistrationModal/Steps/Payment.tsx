@@ -94,6 +94,7 @@ const Payment = ({ gateway, allGateways, back, next, selectGateway }: Registrati
     back,
     next,
     selectGateway,
+    availableGateways: allGateways.map((gw) => gw.name),
   }
 
   return (

@@ -18,7 +18,7 @@ type Props = {
 export const TOS = ({ onAgree, isAgreed, isError }: Props) => {
   const [showTos, setShowTos] = useState(false)
   return (
-    <div className="flex items-center gap-3 text-light-secondary text-sm">
+    <div className="flex items-center gap-3 text-purple-500 text-sm">
       <div className="shrink-0">
         <Checkbox
           checked={isAgreed}

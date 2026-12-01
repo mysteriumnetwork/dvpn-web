@@ -36,11 +36,11 @@ const GradientCard = withClasses(
     'max-md:px-[clamp(16px,4vw,40px)] max-md:pb-14 max-md:pt-[clamp(20px,3vh,32px)] max-[300px]:rounded-none',
 )
 
-const GTitle = withClasses('w-full text-left text-[32px] font-bold text-light-main')
+const GTitle = withClasses('w-full text-left text-[32px] font-bold text-purple-800')
 
-const GSubTitle = withClasses('flex w-full items-center gap-3 text-left text-[20px] font-semibold text-light-main')
+const GSubTitle = withClasses('flex w-full items-center gap-3 text-left text-[20px] font-semibold text-purple-800')
 
-const GDescription = withClasses('w-full text-left text-[14px] font-normal leading-[22px] text-light-secondary')
+const GDescription = withClasses('w-full text-left text-[14px] font-normal leading-[22px] text-purple-500')
 
 const LockRow = () => (
   <div className="pointer-events-none absolute bottom-0 right-0 max-md:left-0 max-[300px]:hidden">

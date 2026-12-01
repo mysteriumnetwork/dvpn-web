@@ -38,14 +38,15 @@ const PaymentMethod = ({ setLoading, selectGateway, next, allGateways }: Registr
     ;(async () => {
       try {
         setLoading(true)
-        setUnfinishedOrder(findUnfinishedOrder(await api.payment.orders(identity.id)))
+        const available = allGateways.map((g) => g.name)
+        setUnfinishedOrder(findUnfinishedOrder(await api.payment.orders(identity.id), available))
       } catch (err: any) {
         errors.parseToastError(err)
       } finally {
         setLoading(false)
       }
     })()
-  }, [identity.id])
+  }, [identity.id, allGateways])
 
   const isBlocked = (gateway: string) =>
     unfinishedOrder !== undefined &&
@@ -67,10 +68,10 @@ const PaymentMethod = ({ setLoading, selectGateway, next, allGateways }: Registr
 
   return (
     <div className="flex w-full min-w-0 flex-col max-md:items-center">
-      <div className="text-[32px] font-semibold text-light-secondary max-md:text-center max-md:text-[24px]">
+      <div className="text-[32px] font-semibold text-purple-500 max-md:text-center max-md:text-[24px]">
         Select payment method
       </div>
-      <div className="mt-[30px] text-[12px] leading-[22px] text-light-main max-md:mt-4 max-md:text-center">
+      <div className="mt-[30px] text-[12px] leading-[22px] text-purple-800 max-md:mt-4 max-md:text-center">
         To register your node on blockchain you can either transfer required amount of MYST or pay 1 USD.
       </div>
       {unfinishedOrder && (

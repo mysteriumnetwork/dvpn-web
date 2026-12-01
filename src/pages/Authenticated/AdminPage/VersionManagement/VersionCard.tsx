@@ -42,10 +42,10 @@ export const VersionCard = ({
   const [showNotes, setShowNotes] = useState(false)
   const handleAccordion = () => setShowNotes(!showNotes)
   return (
-    <div key={remote.name} className="flex w-[350px] flex-col items-start gap-2.5 rounded-[20px] bg-[#F6F6FA] p-5">
+    <div key={remote.name} className="flex w-[350px] flex-col items-start gap-2.5 rounded-[20px] bg-white-110 p-5">
       <div className="flex w-full items-center justify-between gap-[15px]">
         <div>
-          <div className="font-semibold text-light-main">{remote.name}</div>
+          <div className="font-semibold text-purple-800">{remote.name}</div>
           <div className="text-[14px] font-bold text-primary">
             {isBundled && 'bundled'}
             {preRelease && 'pre-release'}
@@ -66,11 +66,8 @@ export const VersionCard = ({
           <Button loading={loading} onClick={onSwitchVersion} disabled={downloadInProgress} size="sm" label="Switch" />
         )}
       </div>
-      <div className="text-[14px] text-light-secondary">{date2human(remote.releasedAt)}</div>
-      <div
-        className="flex cursor-pointer items-center gap-2.5 text-[12px] text-light-secondary"
-        onClick={handleAccordion}
-      >
+      <div className="text-[14px] text-purple-500">{date2human(remote.releasedAt)}</div>
+      <div className="flex cursor-pointer items-center gap-2.5 text-[12px] text-purple-500" onClick={handleAccordion}>
         Show release notes
         <Triangle className={showNotes ? 'rotate-180' : undefined} />
       </div>

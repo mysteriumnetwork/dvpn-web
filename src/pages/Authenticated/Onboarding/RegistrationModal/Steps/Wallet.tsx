@@ -62,8 +62,8 @@ const NetworkRegistration = ({ next, beneficiary, setBeneficiary, loading, setLo
 
   return (
     <div className="flex w-full min-w-0 grow flex-col">
-      <div className="text-[32px] font-semibold text-light-secondary max-md:text-[24px]">Wallet Address</div>
-      <div className="my-2.5 text-[12px] leading-[22px] text-light-main">
+      <div className="text-[32px] font-semibold text-purple-500 max-md:text-[24px]">Wallet Address</div>
+      <div className="my-2.5 text-[12px] leading-[22px] text-purple-800">
         Your earnings will be automatically transferred to your account &nbsp;🎉
         <br />
         Please add your ERC-20 Polygon compatible wallet for automatic withdrawals.
@@ -81,7 +81,7 @@ const NetworkRegistration = ({ next, beneficiary, setBeneficiary, loading, setLo
           errorMessagePadding={!!addressError}
         />
       </div>
-      <div className="mt-2.5 mb-8 text-[12px] leading-[22px] text-light-secondary">
+      <div className="mt-2.5 mb-8 text-[12px] leading-[22px] text-purple-500">
         Make sure withdrawal address is from ERC-20 Polygon compatible wallet (e.g MetaMask or MyEtherWallet)
       </div>
       <div className="mt-auto flex flex-col">

@@ -54,7 +54,7 @@ export const TOSModal = ({ show = false, onClose, hideAgree, onCloseLabel }: Pro
             here
           </a>
         </div>
-        <div className="flex flex-col items-baseline justify-start w-[90%] max-h-[200px] overflow-auto text-xs font-medium text-light-main max-md:flex-1 max-md:min-h-0 max-md:max-h-none">
+        <div className="flex flex-col items-baseline justify-start w-[90%] max-h-[200px] overflow-auto text-xs font-medium text-purple-800 max-md:flex-1 max-md:min-h-0 max-md:max-h-none">
           {ReactHtmlParser(termsHtml)}
         </div>
         <div className="flex justify-center gap-5 mt-5">

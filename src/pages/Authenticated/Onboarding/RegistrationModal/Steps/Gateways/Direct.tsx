@@ -29,10 +29,10 @@ const Direct = ({ back, next, payments: { amountRequiredWei, isLoading } }: Gate
 
   return (
     <div className="flex size-full min-w-0 flex-col justify-between">
-      <div className="flex text-[32px] font-semibold text-light-secondary max-md:justify-center max-md:text-[24px]">
+      <div className="flex text-[32px] font-semibold text-purple-500 max-md:justify-center max-md:text-[24px]">
         {gatewayDescriptor('direct').title}
       </div>
-      <div className="mt-[30px] text-[14px] leading-[22px] text-light-main max-md:mt-[5px]">
+      <div className="mt-[30px] text-[14px] leading-[22px] text-purple-800 max-md:mt-[5px]">
         Send no less than {myst.display(amountRequiredWei, { fractions: 2 })} to the address below.
         <br />
         Important: only Polygon blockchain {currentCurrency()} is supported!
@@ -51,7 +51,7 @@ const Direct = ({ back, next, payments: { amountRequiredWei, isLoading } }: Gate
         </div>
       </div>
       {!isRegistrationFeeReceived && (
-        <div className="flex min-h-[30px] items-center justify-center gap-[5px] text-center text-light-secondary mt-2.5 max-md:min-h-5 max-md:text-[12px] max-md:font-medium">
+        <div className="flex min-h-[30px] items-center justify-center gap-[5px] text-center text-purple-500 mt-2.5 max-md:min-h-5 max-md:text-[12px] max-md:font-medium">
           <div className="shrink-0">
             <Spinner size="lg" />
           </div>

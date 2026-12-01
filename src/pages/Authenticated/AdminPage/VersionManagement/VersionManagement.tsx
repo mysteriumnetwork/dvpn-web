@@ -135,7 +135,7 @@ export const VersionManagement = () => {
       return undefined
     }
     return (
-      <div className="flex flex-col items-start text-[12px] text-light-secondary">
+      <div className="flex flex-col items-start text-[12px] text-purple-500">
         {notes.split('\r\n').map((it, index) => (
           <p key={index}>{it}</p>
         ))}
@@ -182,11 +182,11 @@ export const VersionManagement = () => {
       <div className="flex justify-center w-full gap-5">
         <div className="flex gap-1.5">
           <Label value="Bundled:" />
-          <div className="font-normal text-light-secondary">{state.ui.bundledVersion}</div>
+          <div className="font-normal text-purple-500">{state.ui.bundledVersion}</div>
         </div>
         <div className="flex gap-1.5">
           <Label value="In use:" />
-          <div className="font-normal text-light-secondary">{state.ui.usedVersion}</div>
+          <div className="font-normal text-purple-500">{state.ui.usedVersion}</div>
         </div>
       </div>
       <div className="flex w-full justify-center gap-2.5 my-2.5">

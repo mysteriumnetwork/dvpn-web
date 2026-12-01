@@ -55,7 +55,14 @@ const initialState: State = {
   isLoadingPayNow: false,
 }
 
-const Gateway = ({ payments: { isCompleted }, next, gateway, back, selectGateway }: GatewayProps) => {
+const Gateway = ({
+  payments: { isCompleted },
+  next,
+  gateway,
+  back,
+  selectGateway,
+  availableGateways,
+}: GatewayProps) => {
   const { name: gatewayName } = gateway
 
   const identity = useAppSelector(selectors.currentIdentity)
@@ -82,7 +89,7 @@ const Gateway = ({ payments: { isCompleted }, next, gateway, back, selectGateway
           order,
           redirected: order !== undefined,
           // another gateway's unfinished order blocks creating one here
-          blockingOrder: order ? undefined : findUnfinishedOrder(orders, gatewayName),
+          blockingOrder: order ? undefined : findUnfinishedOrder(orders, availableGateways, gatewayName),
         }))
       } catch (e: any) {
         parseToastError(e)
@@ -162,7 +169,7 @@ const Gateway = ({ payments: { isCompleted }, next, gateway, back, selectGateway
     const blockingGateway = state.blockingOrder.gatewayName
     return (
       <div className="flex size-full min-w-0 flex-col">
-        <div className="flex text-[32px] font-semibold text-light-secondary max-md:text-[24px]">{title}</div>
+        <div className="flex text-[32px] font-semibold text-purple-500 max-md:text-[24px]">{title}</div>
         <UnfinishedOrderNote gatewayName={blockingGateway} className="mt-[30px] max-md:mt-2.5" />
         <div className="grow" />
         <div className="mt-4 flex flex-col items-center justify-center gap-2.5 max-md:flex-row max-md:flex-wrap max-md:gap-4 max-md:pb-5">
@@ -183,10 +190,8 @@ const Gateway = ({ payments: { isCompleted }, next, gateway, back, selectGateway
 
   return (
     <div className="flex size-full min-w-0 flex-col">
-      <div className="flex text-[32px] font-semibold text-light-secondary justify-center max-md:text-[24px]">
-        {title}
-      </div>
-      <div className="mt-[30px] text-[14px] leading-[22px] text-light-main max-md:mt-2.5">{description}</div>
+      <div className="flex text-[32px] font-semibold text-purple-500 justify-center max-md:text-[24px]">{title}</div>
+      <div className="mt-[30px] text-[14px] leading-[22px] text-purple-800 max-md:mt-2.5">{description}</div>
       <div className="mt-5">
         <SelectField label="Country">
           <Select options={countryOptions} value={taxCountry} onChange={(o) => handleTaxCountryChange(o as Option)} />
@@ -199,7 +204,7 @@ const Gateway = ({ payments: { isCompleted }, next, gateway, back, selectGateway
           </SelectField>
         </div>
       )}
-      <div className="mt-2 text-[12px] text-light-secondary">{note}</div>
+      <div className="mt-2 text-[12px] text-purple-500">{note}</div>
       <div className="grow" />
       <div className="mt-5">
         <WaitingFiatPayment

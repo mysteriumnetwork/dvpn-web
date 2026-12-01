@@ -76,8 +76,8 @@ export const RegistrationModal = ({ show }: Props) => {
         if (freeRegistrationEligibility.eligible) {
           setStep(steps.length - 1)
         }
-        if (existingOrders.length !== 0) {
-          const order = existingOrders[0]
+        const order = existingOrders[0]
+        if (order && gateways.some((gw) => gw.name === order.gatewayName)) {
           setGateway(order.gatewayName)
           setStep(1)
         }

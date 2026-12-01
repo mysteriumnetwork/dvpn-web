@@ -174,7 +174,7 @@ export const AdvancedBoardingPage = () => {
                 value={state.password}
                 onChange={handlePassword}
                 disabled={loading}
-                errorMessagePadding={false}
+                errorMessagePadding={!!state.passwordError}
               />
               <LabeledInput
                 errorMessage={state.passwordError}
@@ -185,7 +185,7 @@ export const AdvancedBoardingPage = () => {
                 value={state.confirmPassword}
                 onChange={handleConfirmPassword}
                 disabled={loading}
-                errorMessagePadding={false}
+                errorMessagePadding={!!state.passwordError}
               />
             </div>
             <div className="flex w-full flex-col gap-2">
@@ -210,7 +210,7 @@ export const AdvancedBoardingPage = () => {
               isError={mmnError}
               value={state.mmnApiKey}
               onChange={handleClaim}
-              errorMessagePadding={false}
+              errorMessagePadding={!!state.mmnError}
             />
             <TOS
               onAgree={(checked) => {

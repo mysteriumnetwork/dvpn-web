@@ -28,7 +28,7 @@ const PaymentInProgress = ({
 }) => {
   const name = gatewayDescriptor(gatewayName).paymentName ?? gatewayName
   return (
-    <div className="flex w-full flex-col gap-3 rounded-lg border border-primary bg-pink-125 px-4 py-3 text-light-main">
+    <div className="flex w-full flex-col gap-3 rounded-lg border border-primary bg-pink-125 px-4 py-3 text-purple-800">
       <div className="flex justify-between">
         <div className="text-[14px] font-bold text-primary">Payment in progress</div>
         <Spinner size="lg" />
@@ -42,7 +42,7 @@ const PaymentInProgress = ({
 }
 
 const WAITING_CLASSES =
-  'flex items-center justify-center text-center text-light-main gap-[5px] max-md:mt-2.5 max-md:min-h-5 max-md:text-[12px] max-md:font-medium'
+  'flex items-center justify-center text-center text-purple-800 gap-[5px] max-md:mt-2.5 max-md:min-h-5 max-md:text-[12px] max-md:font-medium'
 
 export const WaitingFiatPayment = ({
   isCompleted,

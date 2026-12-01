@@ -36,7 +36,7 @@ const CopyToClipboard = ({ text, noToast }: Props) => {
       data-clipboard-text={text}
       onClick={handleOnClick}
     >
-      <CopySVG className="[&:active_circle]:fill-[#ED5BAC] [&:hover_circle]:fill-[#ED5BAC1A]" />
+      <CopySVG className="[&:active_circle]:fill-primaryLight [&:hover_circle]:fill-primaryLight/10" />
     </div>
   )
 }
