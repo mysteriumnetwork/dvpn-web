@@ -34,7 +34,7 @@ export const BreadCrumbs = ({ current }: Props) => {
             >
               {index + 1}
             </div>
-            <span className="max-md:hidden">{step}</span>
+            <span className="max-lg:hidden">{step}</span>
             {index !== STEPS.length - 1 && (
               <div className="flex items-center gap-5">
                 <div className="rounded-full border-2 border-primaryLight" />

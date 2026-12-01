@@ -183,7 +183,9 @@ const Gateway = ({ payments: { isCompleted }, next, gateway, back, selectGateway
 
   return (
     <div className="flex size-full min-w-0 flex-col">
-      <div className="flex text-[32px] font-semibold text-light-secondary max-md:text-[24px]">{title}</div>
+      <div className="flex text-[32px] font-semibold text-light-secondary justify-center max-md:text-[24px]">
+        {title}
+      </div>
       <div className="mt-[30px] text-[14px] leading-[22px] text-light-main max-md:mt-2.5">{description}</div>
       <div className="mt-5">
         <SelectField label="Country">
