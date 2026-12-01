@@ -63,20 +63,20 @@ export const useKeyAction = ({ key, action }: { key: string; action?: () => void
   }, [])
 }
 
-export const useScrollLock = (state: boolean) => {
-  const toggleScrollLock = (state: boolean) => {
-    document.querySelector('html')?.classList[state ? 'add' : 'remove']('overflow-hidden')
-  }
+let scrollLocks = 0
 
+export const useScrollLock = (locked: boolean) => {
   useEffect(() => {
-    toggleScrollLock(state)
-  }, [state])
-
-  useEffect(() => {
-    return () => {
-      toggleScrollLock(false)
+    if (!locked) {
+      return
     }
-  }, [])
-
-  return { toggleScrollLock }
+    scrollLocks++
+    document.documentElement.classList.add('overflow-hidden')
+    return () => {
+      scrollLocks--
+      if (scrollLocks === 0) {
+        document.documentElement.classList.remove('overflow-hidden')
+      }
+    }
+  }, [locked])
 }
