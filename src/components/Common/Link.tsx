@@ -8,7 +8,7 @@ import { AnchorHTMLAttributes } from 'react'
 import { Link as RLink, LinkProps } from 'react-router-dom'
 import { twMerge } from 'tailwind-merge'
 
-const LINK_CLASSES = 'font-medium text-primary no-underline'
+const LINK_CLASSES = 'font-medium text-primary no-underline hover:underline'
 
 export const Link = ({ className, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) => (
   <a className={twMerge(LINK_CLASSES, className)} {...rest}>

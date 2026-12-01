@@ -16,6 +16,7 @@ import Spinner from '../../../../../../components/Spinner/Spinner'
 import { gatewayDescriptor } from '../../gateways'
 import CopyToClipboard from '../../../../../../components/CopyToClipboard/CopyToClipboard'
 import { PAYOUT_GUIDE } from '../../../../../../constants/urls'
+import { Link } from '../../../../../../components/Common/Link'
 import { StepLoading } from './Components/StepLoading'
 
 const Direct = ({ back, next, payments: { amountRequiredWei, isLoading } }: GatewayProps) => {
@@ -31,12 +32,14 @@ const Direct = ({ back, next, payments: { amountRequiredWei, isLoading } }: Gate
       <div className="flex text-[32px] font-semibold text-light-secondary max-md:justify-center max-md:text-[24px]">
         {gatewayDescriptor('direct').title}
       </div>
-      <div className="mt-[30px] text-[14px] leading-[22px] text-light-main max-md:mt-[5px] [&>a]:text-primary">
-        Send no less than {myst.display(amountRequiredWei, { fractions: 2 })} to the address below. Important: only
-        Polygon blockchain {currentCurrency()} is supported!{' '}
-        <a href={PAYOUT_GUIDE} target="_blank" rel="noreferrer">
+      <div className="mt-[30px] text-[14px] leading-[22px] text-light-main max-md:mt-[5px]">
+        Send no less than {myst.display(amountRequiredWei, { fractions: 2 })} to the address below.
+        <br />
+        Important: only Polygon blockchain {currentCurrency()} is supported!
+        <br />
+        <Link href={PAYOUT_GUIDE} target="_blank" rel="noreferrer">
           Don't have any MYST? Read here how to get it.
-        </a>
+        </Link>
       </div>
       <div className="mt-6 flex size-full flex-col items-center max-md:mt-[5px]">
         <div className="size-[150px] max-md:size-[100px]">

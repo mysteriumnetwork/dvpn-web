@@ -110,9 +110,9 @@ export const RegistrationModal = ({ show }: Props) => {
       zIndex={zIndexes.onboardingModal}
       loading={loading || stepLoading}
     >
-      <div className="flex w-full flex-col items-center gap-[38px] max-md:gap-[15px]">
+      <div className="flex w-full flex-col items-center gap-[38px] max-md:grow max-md:gap-[15px]">
         <BreadCrumbs current={step} />
-        <div className="flex w-full justify-between gap-20 max-lg:gap-10 max-md:max-w-[480px] max-md:flex-col max-md:items-center max-md:justify-start max-md:gap-[5px] mt-5">
+        <div className="flex w-full justify-between gap-20 max-lg:gap-10 max-md:max-w-[480px] max-md:grow max-md:flex-col max-md:items-center max-md:justify-start max-md:gap-[5px] mt-5">
           <div className="relative max-w-full md:max-w-[45%] md:shrink-0 md:self-center max-md:hidden">
             {steps[step].logo(gateway)}
             <div className="hidden lg:absolute -right-2.5 top-[25px] lg:flex size-[80px] xl:size-[100px] items-center justify-center rounded-full bg-primary text-[44px] xl:text-[64px] font-black text-white max-md:hidden">
