@@ -4,27 +4,23 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import { useMediaQuery } from 'react-responsive'
-import { MediaQueryAllQueryable } from 'react-responsive/src/types'
+import { useSyncExternalStore } from 'react'
 
-const isMobileQuery: MediaQueryAllQueryable = { maxWidth: 767 }
-const Mobile = ({ children }: any) => {
-  const isMobile = useMediaQuery(isMobileQuery)
-  return isMobile ? children : null
+/** Same breakpoint as Tailwind `md` (768px). Prefer Tailwind classes; use these only when JS must know the layout. */
+export const MEDIA_QUERIES = {
+  mobile: '(max-width: 767px)',
+  desktop: '(min-width: 768px)',
 }
 
-const isDesktopQuery: MediaQueryAllQueryable = { minWidth: 768 }
-const Desktop = ({ children }: any) => {
-  const isDesktop = useMediaQuery(isDesktopQuery)
-  return isDesktop ? children : null
+const subscribe = (query: string) => (onChange: () => void) => {
+  const mql = window.matchMedia(query)
+  if (mql.addEventListener) {
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
+  }
+  mql.addListener(onChange)
+  return () => mql.removeListener(onChange)
 }
 
-export const media = {
-  isDesktopQuery,
-  isMobileQuery,
-}
-
-export const Media = {
-  Mobile,
-  Desktop,
-}
+export const useMediaQuery = (query: string): boolean =>
+  useSyncExternalStore(subscribe(query), () => window.matchMedia(query).matches)

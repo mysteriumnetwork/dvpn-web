@@ -16,7 +16,6 @@ import { RegistrationStepProps } from './types'
 import errors from '../../../../commons/errors'
 import { gatewayDescriptor, ILLUSTRATION_CLASSES } from './gateways'
 import zIndexes from '../../../../constants/z-indexes'
-import { useMediaQuery } from 'react-responsive'
 import { useAppSelector } from '../../../../commons/hooks'
 import { selectors } from '../../../../redux/selectors'
 
@@ -62,7 +61,6 @@ export const RegistrationModal = ({ show }: Props) => {
   const [allGateways, setAllGateways] = useState<PaymentGateway[]>([])
   const [gateway, setGateway] = useState('empty')
   const [beneficiary, setBeneficiary] = useState('')
-  const isDesktop = useMediaQuery({ minWidth: 768 })
   const Step = steps[step].component
   const identity = useAppSelector(selectors.currentIdentity)
 
@@ -113,15 +111,13 @@ export const RegistrationModal = ({ show }: Props) => {
       loading={loading || stepLoading}
     >
       <div className="flex w-full flex-col items-center gap-[38px] max-md:gap-[15px]">
-        <BreadCrumbs current={step} showStep={isDesktop} />
+        <BreadCrumbs current={step} />
         <div className="flex w-full justify-between gap-20 max-lg:gap-10 max-md:flex-col max-md:items-center max-md:justify-start max-md:gap-[5px]">
           <div className="relative max-w-full md:max-w-[45%] md:shrink-0 max-md:flex max-md:items-center max-md:justify-center">
             {steps[step].logo(gateway)}
-            {isDesktop && (
-              <div className="absolute -right-2.5 top-[25px] flex size-[100px] items-center justify-center rounded-full bg-primary text-[64px] font-black text-white">
-                {step + 1}
-              </div>
-            )}
+            <div className="absolute -right-2.5 top-[25px] flex size-[100px] items-center justify-center rounded-full bg-primary text-[64px] font-black text-white max-md:hidden">
+              {step + 1}
+            </div>
           </div>
           <Suspense>
             <Step {...stepProps} />

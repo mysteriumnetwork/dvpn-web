@@ -140,7 +140,7 @@ export const Button = ({
     {icon && (
       <div className={twMerge(label && 'mr-2', 'size-3/5 flex flex-col justify-center items-center')}>{icon}</div>
     )}
-    {label}
+    {label && <span>{label}</span>}
     {loading && <Spinner size="sm" className="absolute inline-block right-1.5" />}
   </button>
 )

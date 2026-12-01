@@ -15,11 +15,9 @@ import { Pagination } from '../../../components/Pagination/Pagination'
 import { useStores } from '../../../mobx/store'
 import toasts from '../../../commons/toasts'
 import { sessionsToCsv } from '../../../commons/csv'
-import { useMediaQuery } from 'react-responsive'
 
 const SessionsPage = observer(() => {
   const { sessionsStore } = useStores()
-  const isXlScreen = useMediaQuery({ minWidth: 1280 })
 
   useEffect(() => {
     sessionsStore.fetchSessions()
@@ -71,7 +69,7 @@ const SessionsPage = observer(() => {
   }
 
   return (
-    <PageLayout wideContent={isXlScreen}>
+    <PageLayout wideContent>
       <Title value="Sessions" />
       <div className="flex justify-between">
         <Label value="List" className="text-pink-525 mb-4" />

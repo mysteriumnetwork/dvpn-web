@@ -9,12 +9,11 @@ import { twMerge } from 'tailwind-merge'
 
 interface Props {
   current: number
-  showStep?: boolean
 }
 
 const STEPS = ['Select payment method', 'Payment', 'Set withdrawal address']
 
-export const BreadCrumbs = ({ current, showStep }: Props) => {
+export const BreadCrumbs = ({ current }: Props) => {
   return (
     <div className="flex w-full justify-center gap-4">
       {STEPS.map((step, index) => {
@@ -35,7 +34,7 @@ export const BreadCrumbs = ({ current, showStep }: Props) => {
             >
               {index + 1}
             </div>
-            {showStep && step}
+            <span className="max-md:hidden">{step}</span>
             {index !== STEPS.length - 1 && (
               <div className="flex items-center gap-5">
                 <div className="rounded-full border-2 border-primaryLight" />
