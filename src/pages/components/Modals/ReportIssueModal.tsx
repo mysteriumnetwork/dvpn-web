@@ -9,7 +9,7 @@ import { useForm } from 'react-hook-form'
 import Button from '../../../components/Buttons/Button'
 import { TextArea } from '../../../components/Inputs/TextArea'
 import { LabeledInput } from '../../../components/Inputs/LabeledInput'
-import ModalV2 from '../../../components/Modals/ModalV2'
+import Modal from '../../../components/Modals/Modal'
 import { useIntercom } from '../../../intercom/intercom'
 import errorz from '../../../commons/errors'
 import { tequila } from '../../../api/tequila'
@@ -71,7 +71,7 @@ export const ReportIssueModal = ({ show, onClose }: Props) => {
     handleClose()
   }
   return (
-    <ModalV2 isOpen={show} title="Report Issue" onClose={handleClose} size="lg">
+    <Modal isOpen={show} title="Report Issue" onClose={handleClose} size="lg">
       <form onSubmit={handleSubmit((d) => reportIssue(d as FormData))} className="flex flex-col gap-6">
         <LabeledInput
           label="Email"
@@ -113,6 +113,6 @@ export const ReportIssueModal = ({ show, onClose }: Props) => {
           <Button variant="secondary-outlined" label="Talk to us via live chat" onClick={handleOpenIntercom} />
         </div>
       </form>
-    </ModalV2>
+    </Modal>
   )
 }

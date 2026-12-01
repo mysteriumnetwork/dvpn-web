@@ -13,7 +13,7 @@ import { BeneficiaryTxCheck } from './BeneficiaryTxCheck'
 import { BellIcon } from '../../../components/Icons/Icons'
 import { Floating } from '../../../components/Floating/Floating'
 import { DOCS_UPDATE_NODE } from '../../../constants/urls'
-import ModalV2 from '../../../components/Modals/ModalV2'
+import Modal from '../../../components/Modals/Modal'
 import IconButton from '../../../components/Buttons/IconButton'
 import { MEDIA_QUERIES, useMediaQuery } from '../../../commons/media'
 import { useStores } from '../../../mobx/store'
@@ -110,10 +110,10 @@ export const Notifications = observer(() => {
         )}
       </>
       {!isMdScreen && (
-        <ModalV2 isOpen={showNotificationsModal} onClose={() => setShowNotificationsModal(false)} className="gap-5">
+        <Modal isOpen={showNotificationsModal} onClose={() => setShowNotificationsModal(false)} className="gap-5">
           <div className="text-xl font-bold text-blue-850">Notifications</div>
           {notificationsList}
-        </ModalV2>
+        </Modal>
       )}
     </>
   )

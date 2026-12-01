@@ -24,7 +24,7 @@ type Props = {
   readonly children?: ReactNode
 }
 
-export const ModalV2 = ({
+export const Modal = ({
   isOpen,
   onClose,
   dismissible = true,
@@ -80,4 +80,4 @@ export const ModalV2 = ({
   )
 }
 
-export default ModalV2
+export default Modal

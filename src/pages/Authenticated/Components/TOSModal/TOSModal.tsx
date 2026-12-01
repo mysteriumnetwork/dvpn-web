@@ -10,7 +10,7 @@ import { TermsExitNode } from '@mysteriumnetwork/terms'
 import ReactHtmlParser from 'react-html-parser'
 import showdown from 'showdown'
 import { ReactComponent as InfoIcon } from '../../../../assets/images/info-big.svg'
-import { ModalV2 } from '../../../../components/Modals/ModalV2'
+import { Modal } from '../../../../components/Modals/Modal'
 import { Button } from '../../../../components/Buttons/Button'
 import zIndexes from '../../../../constants/z-indexes'
 import { TERMS } from '../../../../constants/urls'
@@ -30,7 +30,7 @@ export const TOSModal = ({ show = false, onClose, hideAgree, onCloseLabel }: Pro
     await complexActions.acceptWithTermsAndConditions()
   }
   return (
-    <ModalV2
+    <Modal
       isOpen={show}
       dismissible={false}
       size="lg"
@@ -79,6 +79,6 @@ export const TOSModal = ({ show = false, onClose, hideAgree, onCloseLabel }: Pro
           )}
         </div>
       </div>
-    </ModalV2>
+    </Modal>
   )
 }

@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import { ModalV2 } from '../../../../components/Modals/ModalV2'
+import { Modal } from '../../../../components/Modals/Modal'
 import React, { Suspense, useEffect, useState } from 'react'
 import { PaymentGateway } from 'mysterium-vpn-js'
 import { tequila } from '../../../../api/tequila'
@@ -103,7 +103,7 @@ export const RegistrationModal = ({ show }: Props) => {
   }
 
   return (
-    <ModalV2
+    <Modal
       isOpen={!!show}
       dismissible={false}
       size="xl"
@@ -124,6 +124,6 @@ export const RegistrationModal = ({ show }: Props) => {
           </Suspense>
         </div>
       </div>
-    </ModalV2>
+    </Modal>
   )
 }
