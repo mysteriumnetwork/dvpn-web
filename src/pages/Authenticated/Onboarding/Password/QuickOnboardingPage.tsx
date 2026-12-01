@@ -30,6 +30,7 @@ export const QuickOnboardingPage = () => {
   const location = useLocation()
 
   const [agreedTOS, setAgreedTOS] = useState(false)
+  const [tosError, setTosError] = useState(false)
 
   useEffect(() => {
     events.send('page_view_quick_onboarding')
@@ -37,6 +38,7 @@ export const QuickOnboardingPage = () => {
 
   const getLinkAndRedirect = async () => {
     if (!agreedTOS) {
+      setTosError(true)
       toasts.toastWarning('You must agree to Terms and Conditions to proceed')
       return
     }
@@ -56,20 +58,22 @@ export const QuickOnboardingPage = () => {
     <Page>
       <WhiteCard>
         <Welcome />
-        <GradientCard>
-          <GTitle $textAlign="center">Quick Onboarding</GTitle>
-          <GDescription $textAlign="center">
+        <GradientCard className="min-h-[min(560px,70vh)] gap-[clamp(16px,3.2vh,32px)] max-md:min-h-0 max-md:gap-[clamp(12px,2.4vh,24px)]">
+          <GTitle className="text-center">Quick Onboarding</GTitle>
+          <GDescription className="text-center">
             The easy way to set up and start running your node. It will guide you through the onboarding, node claiming,
             and password-setting process with just a few clicks of a button.
           </GDescription>
           <TOS
             onAgree={(checked) => {
               setAgreedTOS(checked)
+              if (checked) setTosError(false)
             }}
             isAgreed={agreedTOS}
+            isError={tosError}
           />
           <Button label="START" fluid className="md:max-w-72" onClick={getLinkAndRedirect} />
-          <GDescription $textAlign="center">
+          <GDescription className="text-center">
             Advanced onboarding{' '}
             <InternalLink to={ROUTES.ADVANCED_ONBOARDING + location.search}>Start here</InternalLink>
           </GDescription>

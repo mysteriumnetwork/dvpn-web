@@ -17,6 +17,7 @@ const buttonOverlay = 10
 const buttonSpinner = 11
 const spinner = 1001
 const zClassMenuTooltip = 'z-[999]'
+const selectMenu = 1100
 
 const zIndexes = {
   overlay,
@@ -31,6 +32,7 @@ const zIndexes = {
   buttonSpinner,
   spinner,
   zClassMenuTooltip,
+  selectMenu,
 }
 
 export default zIndexes

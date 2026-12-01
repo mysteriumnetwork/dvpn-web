@@ -10,6 +10,7 @@ import { PaymentGateway } from 'mysterium-vpn-js'
 export type PaymentProps = {
   amountRequiredWei: BigNumber
   isCompleted: boolean
+  isLoading: boolean
 }
 
 export type GatewayProps = {
@@ -17,4 +18,5 @@ export type GatewayProps = {
   payments: PaymentProps
   back?: () => void
   next?: () => void
+  selectGateway?: (gateway: string) => void
 }

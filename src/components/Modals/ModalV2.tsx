@@ -8,43 +8,68 @@ import { ReactNode } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { XIcon } from '../Icons/Icons'
 import { useKeyAction, useScrollLock } from '../../commons/hooks'
+import { CircularSpinner } from '../CircularSpinner/CircularSpinner'
 
-type Size = 'sm' | 'md' | 'lg'
+type Size = 'sm' | 'md' | 'lg' | 'xl'
 
 type Props = {
   readonly isOpen: boolean
-  readonly onClose: () => void
+  readonly onClose?: () => void
+  readonly dismissible?: boolean
+  readonly loading?: boolean
   readonly title?: ReactNode
   readonly size?: Size
+  readonly zIndex?: number
   readonly className?: string
   readonly children?: ReactNode
 }
 
-export const ModalV2 = ({ isOpen, onClose, title, size = 'md', className, children }: Props) => {
+export const ModalV2 = ({
+  isOpen,
+  onClose,
+  dismissible = true,
+  loading,
+  title,
+  size = 'md',
+  zIndex,
+  className,
+  children,
+}: Props) => {
   useScrollLock(isOpen)
-  useKeyAction({ key: 'Escape', action: onClose })
+  useKeyAction({ key: 'Escape', action: dismissible ? onClose : undefined })
 
   return (
     <>
       {isOpen && (
-        <div className="fixed top-0 bottom-0 left-0 right-0 md:bg-white/25 md:backdrop-blur-sm z-50">
+        <div
+          className="fixed top-0 bottom-0 left-0 right-0 md:bg-white/25 md:backdrop-blur-sm z-50"
+          style={zIndex !== undefined ? { zIndex } : undefined}
+        >
           <div className="relative w-full h-full flex flex-col justify-center items-center pt-[76px] md:pt-0">
             <div
               className={twMerge(
-                'md:relative flex flex-col w-full bg-white-50 p-5 md:px-16 md:py-12 overflow-hidden',
-                'md:border border-solid border-white-175 md:rounded-3xl h-full md:h-fit',
+                'md:relative flex flex-col w-full bg-white-50 p-5 md:px-16 md:py-12 overflow-y-auto',
+                'md:border border-solid border-white-175 md:rounded-3xl h-full md:h-fit md:max-h-[90vh]',
                 size === 'sm' && 'md:w-[350px]',
                 size === 'md' && 'md:w-[560px]',
                 size === 'lg' && 'md:max-w-[720px]',
+                size === 'xl' && 'md:w-[90%] md:max-w-[1200px]',
                 className,
               )}
             >
-              <div className="absolute flex justify-end top-[18px] md:top-5 right-[14px] bg-white md:bg-transparent w-28">
-                <XIcon
-                  className="cursor-pointer text-pink-525 p-1 size-10 bg-white md:bg-transparent"
-                  onClick={onClose}
-                />
-              </div>
+              {dismissible && (
+                <div className="absolute flex justify-end top-[18px] md:top-5 right-3.5 bg-white md:bg-transparent w-28">
+                  <XIcon
+                    className="cursor-pointer text-pink-525 p-1 size-10 bg-white md:bg-transparent"
+                    onClick={onClose}
+                  />
+                </div>
+              )}
+              {loading && (
+                <div className="absolute inset-x-0 bottom-0 top-[76px] z-10 flex items-center justify-center bg-light-main/40 md:top-0 md:rounded-3xl">
+                  <CircularSpinner className="size-[50px] border-white border-t-light-main" />
+                </div>
+              )}
               {title && <div className="text-2xl font-bold text-blue-850 mb-6">{title}</div>}
               {children}
             </div>

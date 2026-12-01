@@ -10,50 +10,9 @@ import errorInterceptors, { ErrorEntry, ErrorLog as EL } from '../../../../api/e
 import dates from '../../../../commons/dates'
 import Clipboard from 'clipboard'
 import toasts from '../../../../commons/toasts'
-import styled from 'styled-components'
 import { PanelCard } from '../PanelCard'
 import { nanoid } from 'nanoid'
 
-const Container = styled.div`
-  max-height: 400px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow-y: scroll;
-  padding: 5px;
-`
-const Card = styled.div`
-  cursor: pointer;
-  &:hover {
-    background-color: ${({ theme }) => theme.adminPanel.bgCardHover};
-  }
-  background-color: ${({ theme }) => theme.adminPanel.bgCard};
-  border-radius: 20px;
-  padding: 20px;
-  width: 400px;
-  display: flex;
-`
-const Row = styled.div`
-  display: flex;
-  width: 100%;
-  gap: 50px;
-  justify-content: space-between;
-`
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 15px;
-  width: 100%;
-`
-const Name = styled.div`
-  color: ${({ theme }) => theme.text.colorMain};
-`
-const Value = styled.div`
-  color: ${({ theme }) => theme.text.colorSecondary};
-  font-size: ${({ theme }) => theme.common.fontSizeSmall};
-`
 const Error = ({ code, message, tag, createdAt }: ErrorEntry) => {
   const uid = useMemo(() => nanoid(), [])
   useEffect(() => {
@@ -68,30 +27,36 @@ const Error = ({ code, message, tag, createdAt }: ErrorEntry) => {
   )
 
   return (
-    <Card className={uid} onClick={() => toasts.toastSuccess('Copied to Clipboard')} data-clipboard-text={copyText}>
-      <Column>
-        <Row>
-          <Column>
-            <Name>Time:</Name>
-            <Value>{dates.date2human(new Date(createdAt).toISOString())}</Value>
-          </Column>
-          <Column>
-            <Name>Error code:</Name>
-            <Value>{code}</Value>
-          </Column>
-        </Row>
-        <Row>
-          <Column>
-            <Name>Error tag:</Name>
-            <Value>{tag}</Value>
-          </Column>
-          <Column>
-            <Name>Error message:</Name>
-            <Value>{message}</Value>
-          </Column>
-        </Row>
-      </Column>
-    </Card>
+    <div
+      className={`${uid} flex w-[400px] cursor-pointer rounded-[20px] bg-[#F6F6FA] p-5 hover:bg-purple-300`}
+      onClick={() => toasts.toastSuccess('Copied to Clipboard')}
+      data-clipboard-text={copyText}
+    >
+      <div className="flex w-full flex-col items-start justify-start gap-[15px]">
+        <div className="flex w-full justify-between gap-[50px]">
+          <div className="flex w-full flex-col items-start justify-start gap-[15px]">
+            <div className="text-light-main">Time:</div>
+            <div className="text-[12px] text-light-secondary">
+              {dates.date2human(new Date(createdAt).toISOString())}
+            </div>
+          </div>
+          <div className="flex w-full flex-col items-start justify-start gap-[15px]">
+            <div className="text-light-main">Error code:</div>
+            <div className="text-[12px] text-light-secondary">{code}</div>
+          </div>
+        </div>
+        <div className="flex w-full justify-between gap-[50px]">
+          <div className="flex w-full flex-col items-start justify-start gap-[15px]">
+            <div className="text-light-main">Error tag:</div>
+            <div className="text-[12px] text-light-secondary">{tag}</div>
+          </div>
+          <div className="flex w-full flex-col items-start justify-start gap-[15px]">
+            <div className="text-light-main">Error message:</div>
+            <div className="text-[12px] text-light-secondary">{message}</div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -104,13 +69,13 @@ export const ErrorLog = () => {
 
   return (
     <PanelCard title="Error logs">
-      <Container>
+      <div className="flex max-h-[400px] flex-col gap-2.5 overflow-y-scroll p-[5px]">
         {errorLog.errors
           .sort((a, b) => b.createdAt - a.createdAt)
           .map((error, index) => (
             <Error key={index} {...error} />
           ))}
-      </Container>
+      </div>
     </PanelCard>
   )
 }

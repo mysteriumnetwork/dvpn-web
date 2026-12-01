@@ -6,15 +6,14 @@
  */
 import { useMediaQuery } from 'react-responsive'
 import { MediaQueryAllQueryable } from 'react-responsive/src/types'
-import { screenSizes } from '../theme/themes'
 
-const isMobileQuery: MediaQueryAllQueryable = { maxWidth: screenSizes.tablet }
+const isMobileQuery: MediaQueryAllQueryable = { maxWidth: 767 }
 const Mobile = ({ children }: any) => {
   const isMobile = useMediaQuery(isMobileQuery)
   return isMobile ? children : null
 }
 
-const isDesktopQuery: MediaQueryAllQueryable = { minWidth: 767 }
+const isDesktopQuery: MediaQueryAllQueryable = { minWidth: 768 }
 const Desktop = ({ children }: any) => {
   const isDesktop = useMediaQuery(isDesktopQuery)
   return isDesktop ? children : null

@@ -4,168 +4,64 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+import React from 'react'
 import { QRCode } from 'react-qr-svg'
 import { currentCurrency } from '../../../../../../commons/currency'
 import { myst } from '../../../../../../commons/mysts'
 import { selectors } from '../../../../../../redux/selectors'
 import { GatewayProps } from './types'
 import { useAppSelector } from '../../../../../../commons/hooks'
-import styled from 'styled-components'
-import { Button } from '../../../../../../components/Inputs/Button'
+import { Button } from '../../../../../../components/Buttons/Button'
 import { CircularSpinner } from '../../../../../../components/CircularSpinner/CircularSpinner'
 import { gatewayDescriptor } from '../../gateways'
 import CopyToClipboard from '../../../../../../components/CopyToClipboard/CopyToClipboard'
 import { PAYOUT_GUIDE } from '../../../../../../constants/urls'
-import { devices } from '../../../../../../theme/themes'
-import React from 'react'
-import localStorage from '../../../../../../commons/localStorageWrapper'
-import { localStorageKeys } from '../../../../../../constants/local-storage.keys'
-import { UIThemeLS } from '../../../../../../types/theme'
-import { themeCommon } from '../../../../../../theme/themeCommon'
+import { StepLoading } from './Components/StepLoading'
 
-const QR = styled.div`
-  width: 150px;
-  height: 150px;
-  @media ${devices.tablet} {
-    width: 100px;
-    height: 100px;
-  }
-`
-
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  width: 100%;
-`
-const Description = styled.div`
-  gap: 2px;
-  margin-top: 30px;
-  font-weight: 400;
-  font-size: ${({ theme }) => theme.common.fontSizeNormal};
-  line-height: 22px;
-  color: ${({ theme }) => theme.text.colorMain};
-  @media ${devices.tablet} {
-    margin-top: 5px;
-  }
-  > a {
-    color: ${({ theme }) => theme.common.colorKey};
-  }
-`
-
-const Centered = styled.div`
-  margin-top: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  width: 100%;
-  @media ${devices.tablet} {
-    margin-top: 5px;
-  }
-`
-
-const ChannelAddress = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 10px;
-  font-weight: 500;
-  font-size: ${({ theme }) => theme.common.fontSizeNormal};
-  color: ${({ theme }) => theme.common.colorKey};
-  @media ${devices.tablet} {
-    margin-top: 5px;
-  }
-`
-
-const Spinner = styled(CircularSpinner)`
-  width: 30px;
-  height: 30px;
-  @media ${devices.tablet} {
-    height: 20px;
-    width: 20px;
-  }
-`
-
-const Waiting = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 30px;
-  gap: 5px;
-  color: ${({ theme }) => theme.text.colorSecondary};
-  @media ${devices.tablet} {
-    height: 20px;
-    margin-top: 10px;
-    font-weight: 500;
-    font-size: ${({ theme }) => theme.common.fontSizeSmall};
-  }
-`
-const Title = styled.div`
-  display: flex;
-  font-size: ${({ theme }) => theme.common.fontSizeHumongous};
-  font-weight: 600;
-  color: ${({ theme }) => theme.text.colorSecondary};
-  @media ${devices.tablet} {
-    font-size: ${({ theme }) => theme.common.fontSizeHuge};
-    justify-content: center;
-  }
-`
-
-const Controls = styled.div`
-  margin-top: 16px;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 32px;
-`
-const { UI_THEME } = localStorageKeys
-const Direct = ({ back, next, payments: { amountRequiredWei } }: GatewayProps) => {
+const Direct = ({ back, next, payments: { amountRequiredWei, isLoading } }: GatewayProps) => {
   const { channelAddress, balanceTokens } = useAppSelector(selectors.currentIdentity)
   const isRegistrationFeeReceived = myst.toWeiBig(balanceTokens.wei).gte(amountRequiredWei)
-  const theme = useAppSelector(localStorage.selector<UIThemeLS>(UI_THEME))?.key
-  const isDark = theme === 'dark'
+
+  if (isLoading) {
+    return <StepLoading />
+  }
+
   return (
-    <Content>
-      <Title>{gatewayDescriptor('direct').title}</Title>
-      <Description>
+    <div className="flex size-full min-w-0 flex-col justify-between">
+      <div className="flex text-[32px] font-semibold text-light-secondary max-md:justify-center max-md:text-[24px]">
+        {gatewayDescriptor('direct').title}
+      </div>
+      <div className="mt-[30px] text-[14px] leading-[22px] text-light-main max-md:mt-[5px] [&>a]:text-primary">
         Send no less than {myst.display(amountRequiredWei, { fractions: 2 })} to the address below. Important: only
         Polygon blockchain {currentCurrency()} is supported!{' '}
         <a href={PAYOUT_GUIDE} target="_blank" rel="noreferrer">
           Don't have any MYST? Read here how to get it.
         </a>
-      </Description>
-      <Centered>
-        <QR>
-          <QRCode
-            fgColor={isDark ? themeCommon.colorLightBlue : undefined}
-            bgColor={isDark ? themeCommon.colorDarkBlue : undefined}
-            value={channelAddress}
-          />
-        </QR>
-        <ChannelAddress>
-          {channelAddress}
+      </div>
+      <div className="mt-6 flex size-full flex-col items-center max-md:mt-[5px]">
+        <div className="size-[150px] max-md:size-[100px]">
+          <QRCode value={channelAddress} />
+        </div>
+        <div className="mt-2.5 flex max-w-full items-center gap-[5px] text-[14px] font-medium text-primary max-md:mt-[5px]">
+          <span className="min-w-0 break-all">{channelAddress}</span>
           <CopyToClipboard text={channelAddress} />
-        </ChannelAddress>
-      </Centered>
+        </div>
+      </div>
       {!isRegistrationFeeReceived && (
-        <Waiting>
-          <div>
-            <Spinner />
+        <div className="flex min-h-[30px] items-center justify-center gap-[5px] text-center text-light-secondary mt-2.5 max-md:min-h-5 max-md:text-[12px] max-md:font-medium">
+          <div className="shrink-0">
+            <CircularSpinner className="size-5 min-w-5" />
           </div>
           Wait for confirmation (might take couple of minutes)
-        </Waiting>
+        </div>
       )}
-      <Controls>
-        {next && isRegistrationFeeReceived && <Button label="Next" rounded onClick={next} />}
+      <div className="mt-4 flex w-full flex-col items-center justify-center gap-8">
+        {next && isRegistrationFeeReceived && <Button label="Next" size="sm" className="rounded-full" onClick={next} />}
         {back && !isRegistrationFeeReceived && (
-          <Button onClick={back} variant="outlined" rounded label="Back To Payment Method" />
+          <Button onClick={back} variant="primary-outlined" size="sm" label="Back To Payment Method" fluid />
         )}
-      </Controls>
-    </Content>
+      </div>
+    </div>
   )
 }
 

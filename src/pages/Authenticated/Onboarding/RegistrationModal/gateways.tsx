@@ -4,46 +4,18 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+import { PaymentOrder } from 'mysterium-vpn-js'
 import { currentCurrency } from '../../../../commons/currency'
 import { ReactComponent as DirectSVG } from '../../../../assets/images/onboarding/direct.svg'
 import { ReactComponent as PayPalSVG } from '../../../../assets/images/onboarding/paypal.svg'
 import { ReactComponent as StripeSVG } from '../../../../assets/images/onboarding/strip.svg'
-import styled from 'styled-components'
-import { devices } from '../../../../theme/themes'
 
-const Direct = styled(DirectSVG)`
-  height: 400px;
-  width: 500px;
-  > rect {
-    fill: ${({ theme }) => theme.onboarding.bgSvg};
-  }
-  @media ${devices.tablet} {
-    height: 180px;
-    width: 400px;
-  }
-`
-const PayPal = styled(PayPalSVG)`
-  height: 400px;
-  width: 500px;
-  > rect {
-    fill: ${({ theme }) => theme.onboarding.bgSvg};
-  }
-  @media ${devices.tablet} {
-    height: 180px;
-    width: 400px;
-  }
-`
-const Stripe = styled(StripeSVG)`
-  height: 400px;
-  width: 500px;
-  > rect {
-    fill: ${({ theme }) => theme.onboarding.bgSvg};
-  }
-  @media ${devices.tablet} {
-    height: 180px;
-    width: 400px;
-  }
-`
+export const ILLUSTRATION_CLASSES =
+  'h-auto w-[500px] max-w-full max-md:h-[180px] max-md:w-[400px] [&>rect]:fill-[#F6F6F6]'
+
+const Direct = () => <DirectSVG className={ILLUSTRATION_CLASSES} />
+const PayPal = () => <PayPalSVG className={ILLUSTRATION_CLASSES} />
+const Stripe = () => <StripeSVG className={ILLUSTRATION_CLASSES} />
 
 interface GatewayDescriptor {
   title: string
@@ -52,6 +24,7 @@ interface GatewayDescriptor {
   component: string
   note?: string
   logo?: any
+  paymentName?: string
 }
 
 const EMPTY: GatewayDescriptor = {
@@ -87,6 +60,7 @@ export const SUPPORTED_GATEWAYS: Map<string, GatewayDescriptor> = new Map<
       component: 'Gateway',
       note: 'Note: After clicking Pay 1 USD below, new tab/window will be opened and you will be redirected to Paypal to complete transaction.',
       logo: PayPal,
+      paymentName: 'PayPal',
     },
   ],
   [
@@ -99,6 +73,7 @@ export const SUPPORTED_GATEWAYS: Map<string, GatewayDescriptor> = new Map<
       component: 'Gateway',
       note: 'Note: After clicking Pay 1 USD below, new tab/window will be opened and you will be redirected to complete transaction.',
       logo: Stripe,
+      paymentName: 'card',
     },
   ],
 ])
@@ -106,3 +81,13 @@ export const SUPPORTED_GATEWAYS: Map<string, GatewayDescriptor> = new Map<
 export const gatewayDescriptor = (gatewayName: string): GatewayDescriptor => {
   return SUPPORTED_GATEWAYS.get(gatewayName) ?? EMPTY
 }
+
+/**
+ * The payment backend allows one registration top-up order per identity.
+ * Returns the unfinished card/PayPal order (if any) that blocks starting a payment with another gateway.
+ */
+export const findUnfinishedOrder = (orders: PaymentOrder[], exceptGateway?: string): PaymentOrder | undefined =>
+  orders.find(
+    (o) =>
+      o.status === 'new' && o.gatewayName !== exceptGateway && gatewayDescriptor(o.gatewayName).component === 'Gateway',
+  )

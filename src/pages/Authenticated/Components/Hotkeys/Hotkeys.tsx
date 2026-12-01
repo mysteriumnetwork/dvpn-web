@@ -16,12 +16,6 @@ export const Hotkeys = () => {
       navigate(ROUTES.ADMIN)
       return
     }
-
-    if (event.key === 'F9') {
-      event.preventDefault()
-      navigate(ROUTES.STORYBOOK)
-      return
-    }
   }, [])
 
   useEffect(() => {

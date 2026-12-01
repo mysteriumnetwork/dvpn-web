@@ -5,24 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import styled from 'styled-components'
-
-const Container = styled.div`
-  display: flex;
-
-  width: 100%;
-  height: 100vh;
-
-  text-align: center;
-  align-items: center;
-  justify-content: center;
-`
-
 const PageNotFound = () => {
   return (
-    <Container>
+    <div className="flex h-screen w-full items-center justify-center text-center">
       <h1>Page not found ️😭</h1>
-    </Container>
+    </div>
   )
 }
 

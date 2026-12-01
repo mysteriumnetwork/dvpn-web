@@ -15,7 +15,6 @@ import { useAppSelector } from '../commons/hooks'
 import { selectors } from '../redux/selectors'
 import { IdentityRegistrationStatus } from 'mysterium-vpn-js'
 import complexActions from '../redux/complex.actions'
-import styled from 'styled-components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../mobx/store'
 import { events } from '../commons/events'
@@ -24,15 +23,6 @@ import Spinner from '../components/Spinner/Spinner'
 
 const AUTHORIZATION_GRANT = 'authorizationGrant'
 const { verifyOnboardingGrant } = tequila
-
-const Row = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-`
-const Error = styled.h2`
-  color: ${({ theme }) => theme.common.colorKey};
-`
 
 type Info = {
   readonly identity: string
@@ -131,20 +121,12 @@ export const ClickBoarding = observer(() => {
   }, [])
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        height: '100vh',
-        justifyContent: 'center',
-        alignItems: 'center',
-        flexDirection: 'column',
-      }}
-    >
-      <Row>
+    <div className="flex h-screen flex-col items-center justify-center">
+      <div className="flex items-center gap-2.5">
         <h1>Please wait while we onboard your node</h1>
         <Spinner size="lg" />
-      </Row>
-      {error && <Error>{error}</Error>}
+      </div>
+      {error && <h2 className="text-primary">{error}</h2>}
     </div>
   )
 })

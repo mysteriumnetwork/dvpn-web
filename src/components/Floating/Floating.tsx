@@ -20,7 +20,6 @@ import {
 } from '@floating-ui/react-dom-interactions'
 import { cloneElement, forwardRef, HTMLProps, isValidElement, useMemo, useRef, useState } from 'react'
 import { mergeRefs } from 'react-merge-refs'
-import styled from 'styled-components'
 
 type FloatingState = ReturnType<typeof useFloatingState>
 interface FloatingAnchorProps {
@@ -87,13 +86,6 @@ export const useFloatingState = ({
   )
 }
 
-const Arrow = styled.div`
-  position: absolute;
-  background-color: inherit;
-  width: 12px;
-  height: 12px;
-  transform: rotate(45deg);
-`
 //Merges and forwards created state from useTooltipState to tooltip anchor component
 
 const Anchor = forwardRef<HTMLElement, HTMLProps<HTMLElement> & FloatingAnchorProps>(
@@ -140,8 +132,9 @@ const Base = forwardRef<HTMLDivElement, HTMLProps<HTMLElement> & FloatingBasePro
         >
           {props.children}
           {useArrow && (
-            <Arrow
+            <div
               ref={arrowRef}
+              className="absolute size-3 rotate-45 bg-inherit"
               style={{
                 top: arrowY != null ? `${arrowY}px` : '',
                 left: arrowX != null ? `${arrowX}px` : '',

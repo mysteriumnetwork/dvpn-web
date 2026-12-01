@@ -3,14 +3,13 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["Ubuntu", "sans-serif"],
+      },
       colors: {
         light: {
           main: "#3C3857",
           secondary: "#5A597D",
-        },
-        dark: {
-          main: "#F6F6FA",
-          secondary: "#9090BB",
         },
 
         primary: "#d61f85",

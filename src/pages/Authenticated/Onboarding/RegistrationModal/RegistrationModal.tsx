@@ -4,115 +4,39 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import { Modal } from '../../../../components/Modals/Modal'
-import React, { Suspense, useEffect, useMemo, useState } from 'react'
+import { ModalV2 } from '../../../../components/Modals/ModalV2'
+import React, { Suspense, useEffect, useState } from 'react'
 import { PaymentGateway } from 'mysterium-vpn-js'
 import { tequila } from '../../../../api/tequila'
-import styled from 'styled-components'
 import { ReactComponent as PaymentSVG } from '../../../../assets/images/onboarding/payment.svg'
 import { ReactComponent as WalletSVG } from '../../../../assets/images/onboarding/wallet.svg'
 import { BreadCrumbs } from './BreadCrumbs'
 import { toast } from 'react-toastify'
 import { RegistrationStepProps } from './types'
 import errors from '../../../../commons/errors'
-import { gatewayDescriptor } from './gateways'
-import { devices } from '../../../../theme/themes'
+import { gatewayDescriptor, ILLUSTRATION_CLASSES } from './gateways'
 import zIndexes from '../../../../constants/z-indexes'
-import { media } from '../../../../commons/media'
 import { useMediaQuery } from 'react-responsive'
 import { useAppSelector } from '../../../../commons/hooks'
 import { selectors } from '../../../../redux/selectors'
 
-const { isDesktopQuery } = media
 const { api } = tequila
 
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: space-between;
-  padding: 48px;
-  gap: 38px;
-  @media ${devices.tablet} {
-    align-items: center;
-    justify-content: flex-start;
-    gap: 15px;
-    padding: 20px;
-  }
-`
+const Wallet = () => <WalletSVG className={ILLUSTRATION_CLASSES} />
 
-const Wrapper = styled.div`
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  gap: 80px;
-  @media ${devices.tablet} {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 5px;
-  }
-`
-const Wallet = styled(WalletSVG)`
-  height: 400px;
-  width: 500px;
-  > rect#bg {
-    fill: ${({ theme }) => theme.onboarding.bgSvg};
-  }
-  @media ${devices.tablet} {
-    height: 180px;
-    width: 400px;
-  }
-`
-const Payment = styled(PaymentSVG)`
-  height: 400px;
-  width: 500px;
-  > rect {
-    fill: ${({ theme }) => theme.onboarding.bgSvg};
-  }
-  @media ${devices.tablet} {
-    height: 180px;
-    width: 400px;
-  }
-`
-const StepNumber = styled.div`
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+const Payment = () => <PaymentSVG className={ILLUSTRATION_CLASSES} />
 
-  right: -10px;
-  top: 25px;
-
-  width: 100px;
-  height: 100px;
-  border-radius: 100%;
-  background-color: ${({ theme }) => theme.common.colorKey};
-  color: ${({ theme }) => theme.common.colorWhite};
-  font-size: 64px;
-  font-weight: 900;
-`
-
-const Header = styled.div`
-  position: relative;
-  @media ${devices.tablet} {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-`
-
-const Image = styled.div``
+const PaymentMethodStep = React.lazy(() => import('./Steps/PaymentMethod'))
+const PaymentStep = React.lazy(() => import('./Steps/Payment'))
+const WalletStep = React.lazy(() => import('./Steps/Wallet'))
 
 const steps = [
   {
-    component: `PaymentMethod`,
+    component: PaymentMethodStep,
     logo: () => <Payment />,
   },
   {
-    component: `Payment`,
+    component: PaymentStep,
     logo: (gateway: string) => {
       const Logo = gatewayDescriptor(gateway).logo
       if (!Logo) {
@@ -122,7 +46,7 @@ const steps = [
     },
   },
   {
-    component: `Wallet`,
+    component: WalletStep,
     logo: () => <Wallet />,
   },
 ]
@@ -138,8 +62,8 @@ export const RegistrationModal = ({ show }: Props) => {
   const [allGateways, setAllGateways] = useState<PaymentGateway[]>([])
   const [gateway, setGateway] = useState('empty')
   const [beneficiary, setBeneficiary] = useState('')
-  const isDesktop = useMediaQuery(isDesktopQuery)
-  const Step = useMemo(() => React.lazy(() => import(`./Steps/${steps[step].component}`)), [step])
+  const isDesktop = useMediaQuery({ minWidth: 768 })
+  const Step = steps[step].component
   const identity = useAppSelector(selectors.currentIdentity)
 
   useEffect(() => {
@@ -181,26 +105,29 @@ export const RegistrationModal = ({ show }: Props) => {
   }
 
   return (
-    <Modal
-      disableBackdrop
-      disableX
-      show={show}
+    <ModalV2
+      isOpen={!!show}
+      dismissible={false}
       size="xl"
       zIndex={zIndexes.onboardingModal}
       loading={loading || stepLoading}
     >
-      <Content>
+      <div className="flex w-full flex-col items-center gap-[38px] max-md:gap-[15px]">
         <BreadCrumbs current={step} showStep={isDesktop} />
-        <Wrapper>
-          <Header>
-            <Image>{steps[step].logo(gateway)}</Image>
-            {isDesktop && <StepNumber>{step + 1}</StepNumber>}
-          </Header>
+        <div className="flex w-full justify-between gap-20 max-lg:gap-10 max-md:flex-col max-md:items-center max-md:justify-start max-md:gap-[5px]">
+          <div className="relative max-w-full md:max-w-[45%] md:shrink-0 max-md:flex max-md:items-center max-md:justify-center">
+            {steps[step].logo(gateway)}
+            {isDesktop && (
+              <div className="absolute -right-2.5 top-[25px] flex size-[100px] items-center justify-center rounded-full bg-primary text-[64px] font-black text-white">
+                {step + 1}
+              </div>
+            )}
+          </div>
           <Suspense>
             <Step {...stepProps} />
           </Suspense>
-        </Wrapper>
-      </Content>
-    </Modal>
+        </div>
+      </div>
+    </ModalV2>
   )
 }

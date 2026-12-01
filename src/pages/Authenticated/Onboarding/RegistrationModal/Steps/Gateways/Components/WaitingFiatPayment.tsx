@@ -4,86 +4,65 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import styled from 'styled-components'
 import { CircularSpinner } from '../../../../../../../components/CircularSpinner/CircularSpinner'
-import { devices } from '../../../../../../../theme/themes'
 import { ReactComponent as Icon } from '../../../../../../../assets/images/check.svg'
+import { Button } from '../../../../../../../components/Buttons/Button'
+import { gatewayDescriptor } from '../../../gateways'
+
 interface WaitingPaymentProps {
   isCompleted: boolean
   handlePayNow: () => Promise<void>
   visible: boolean
+  gatewayName: string
+  retryLoading?: boolean
 }
 
-const WaitingSpinner = styled(CircularSpinner)`
-  height: 30px;
-  min-width: 30px;
-  max-width: 50px;
-  max-height: 50px;
-`
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  align-items: flex-start;
-  justify-content: center;
-  @media ${devices.tablet} {
-    margin-top: 10px;
-  }
-`
+const PaymentInProgress = ({
+  gatewayName,
+  onReopen,
+  loading,
+}: {
+  gatewayName: string
+  onReopen: () => void
+  loading?: boolean
+}) => {
+  const name = gatewayDescriptor(gatewayName).paymentName ?? gatewayName
+  return (
+    <div className="flex w-full flex-col gap-3 rounded-lg border border-primary bg-pink-125 px-4 py-3 text-light-main">
+      <div className="flex justify-between">
+        <div className="text-[14px] font-bold text-primary">Payment in progress</div>
+        <CircularSpinner className="size-5 min-w-5" />
+      </div>
+      <div className="text-[12px] leading-[18px]">
+        Complete the payment in the {name} window that opened. Closed it or ran into a problem? Reopen it and try again.
+      </div>
+      <Button label={`Reopen ${name} payment`} variant="primary" size="sm" fluid loading={loading} onClick={onReopen} />
+    </div>
+  )
+}
 
-const Waiting = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  max-height: 50px;
-  gap: 5px;
-  @media ${devices.tablet} {
-    height: 20px;
-    font-size: ${({ theme }) => theme.common.fontSizeSmall};
-    margin-top: 10px;
-    font-weight: 500;
-  }
-`
-const Message = styled.span`
-  font-size: ${({ theme }) => theme.common.fontSizeSmall};
-  margin: 10px 0;
-  > em {
-    margin-left: 0.25em;
-    color: ${({ theme }) => theme.common.colorKey};
-    font-weight: 500;
-    text-decoration: underline;
-    font-style: normal;
-  }
-`
-const Success = styled(Waiting)`
-  color: ${({ theme }) => theme.common.colorGreen};
-`
-const Check = styled(Icon)`
-  #outer {
-    fill: ${({ theme }) => theme.common.colorGreen};
-  }
-`
-export const WaitingFiatPayment = ({ isCompleted, visible, handlePayNow }: WaitingPaymentProps) => {
+const WAITING_CLASSES =
+  'flex items-center justify-center text-center text-light-main gap-[5px] max-md:mt-2.5 max-md:min-h-5 max-md:text-[12px] max-md:font-medium'
+
+export const WaitingFiatPayment = ({
+  isCompleted,
+  visible,
+  handlePayNow,
+  gatewayName,
+  retryLoading,
+}: WaitingPaymentProps) => {
   if (visible) {
     return <></>
   }
 
   return isCompleted ? (
-    <Success>
-      <Check />
+    <div className={`${WAITING_CLASSES} text-green-550`}>
+      <Icon className="[&_#outer]:fill-green-550" />
       Payment successful!
-    </Success>
+    </div>
   ) : (
-    <Container>
-      <Message>
-        If you have encountered issues during the payment, please retry by following this
-        <em onClick={handlePayNow}>link</em>.
-      </Message>
-      <Waiting>
-        <WaitingSpinner />
-        Please wait for confirmation (might take couple of minutes)
-      </Waiting>
-    </Container>
+    <div className="flex w-full flex-col items-start justify-center gap-2.5 max-md:mt-2.5">
+      <PaymentInProgress gatewayName={gatewayName} onReopen={handlePayNow} loading={retryLoading} />
+    </div>
   )
 }

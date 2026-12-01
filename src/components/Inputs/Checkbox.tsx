@@ -4,24 +4,30 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+import { twMerge } from 'tailwind-merge'
 
 interface Props {
   checked: boolean
   onChange?: (b: boolean) => void
   disabled?: boolean
+  isError?: boolean
 }
 
-export const Checkbox = ({ onChange, disabled, checked }: Props) => {
+export const Checkbox = ({ onChange, disabled, checked, isError }: Props) => {
   return (
     <div className="inline-flex items-center">
       <label className="relative flex items-center p-3 rounded-full cursor-pointer" htmlFor="blue">
         <input
           type="checkbox"
-          className="before:content[''] peer relative h-6 w-6 cursor-pointer appearance-none rounded-md border
-          border-primaryLight transition-all
-          before:absolute before:top-2/4 before:left-2/4 before:block before:h-12 before:w-12 before:-translate-y-2/4
-          before:-translate-x-2/4 before:rounded-full before:bg-blue-gray-500 before:opacity-0 before:transition-opacity
-          checked:border-primaryLight checked:bg-primaryLight checked:before:bg-primaryLight hover:before:opacity-10"
+          className={twMerge(
+            "before:content[''] peer relative h-6 w-6 cursor-pointer appearance-none rounded-md border",
+            'border-primaryLight transition-all',
+            'before:absolute before:top-2/4 before:left-2/4 before:block before:h-12 before:w-12 before:-translate-y-2/4',
+            'before:-translate-x-2/4 before:rounded-full before:bg-blue-gray-500 before:opacity-0 before:transition-opacity',
+            'checked:border-primaryLight checked:bg-primaryLight checked:before:bg-primaryLight hover:before:opacity-10',
+            isError && 'border-red before:bg-red',
+          )}
+          aria-invalid={isError || undefined}
           id="blue"
           checked={checked}
           disabled={disabled}
