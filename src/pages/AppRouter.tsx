@@ -29,8 +29,6 @@ import SettingsPage from './Authenticated/SettingsPage/SettingsPage'
 import HelpPage from './Authenticated/HelpPage/HelpPage'
 import { AdminPage } from './Authenticated/AdminPage/AdminPage'
 import PageNotFound from './Error/PageNotFound'
-import { StorybookPage } from './Authenticated/StorybookPage/StorybookPage'
-import { STORYBOOK_ROUTES } from './Authenticated/StorybookPage/storybook.routes'
 import { SSOPage } from './Login/SSOPage'
 import { NodeClaimPage } from './Authenticated/NodeClaimPage/NodeClaimPage'
 import { ClickBoarding } from './ClickBoarding'
@@ -94,11 +92,6 @@ const appRouter = createHashRouter([
           {
             path: ADMIN,
             element: <AdminPage />,
-          },
-          {
-            path: ROUTES.STORYBOOK,
-            element: <StorybookPage />,
-            children: [...Object.keys(STORYBOOK_ROUTES).map((path) => ({ path: path, element: <StorybookPage /> }))],
           },
           {
             path: NODE_CLAIM,

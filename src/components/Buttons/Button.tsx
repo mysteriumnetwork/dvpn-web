@@ -125,6 +125,7 @@ export const Button = ({
     ref={ref}
     type={type}
     onClick={!(disabled || loading) ? onClick : undefined}
+    disabled={disabled || loading}
     aria-disabled={disabled || loading}
     className={twMerge(
       'relative flex items-center justify-center font-bold border-solid box-border',
@@ -140,7 +141,7 @@ export const Button = ({
     {icon && (
       <div className={twMerge(label && 'mr-2', 'size-3/5 flex flex-col justify-center items-center')}>{icon}</div>
     )}
-    {label}
+    {label && <span>{label}</span>}
     {loading && <Spinner size="sm" className="absolute inline-block right-1.5" />}
   </button>
 )

@@ -4,16 +4,18 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import styled from 'styled-components'
-import { Link as RLink } from 'react-router-dom'
+import { AnchorHTMLAttributes } from 'react'
+import { Link as RLink, LinkProps } from 'react-router-dom'
+import { twMerge } from 'tailwind-merge'
 
-export const Link = styled.a`
-  color: ${({ theme }) => theme.a.textColor};
-  font-weight: 500;
-  text-decoration: none;
-`
+const LINK_CLASSES = 'font-medium text-primary no-underline hover:underline'
 
-export const InternalLink = styled(RLink)`
-  color: ${({ theme }) => theme.a.textColor};
-  font-weight: 500;
-`
+export const Link = ({ className, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) => (
+  <a className={twMerge(LINK_CLASSES, className)} {...rest}>
+    {children}
+  </a>
+)
+
+export const InternalLink = ({ className, ...rest }: LinkProps) => (
+  <RLink className={twMerge(LINK_CLASSES, className)} {...rest} />
+)

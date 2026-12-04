@@ -84,7 +84,6 @@
     "react-merge-refs": "^2.0.1",
     "react-qr-svg": "^2.2.2",
     "react-redux": "8.0.1",
-    "react-responsive": "^9.0.0-beta.5",
     "react-router-dom": "^6.22.3",
     "react-scripts": "5.0.1",
     "react-select": "^5.2.1",
@@ -94,7 +93,6 @@
     "recharts": "2.1.10",
     "semver": "^7.6.0",
     "showdown": "^1.9.1",
-    "styled-components": "^5.3.5",
     "tailwind-merge": "^2.5.2",
     "typescript": "^4.9.5"
   },
@@ -118,7 +116,6 @@
     "@types/recharts": "^1.8.14",
     "@types/semver": "^7.3.12",
     "@types/showdown": "^1.9.3",
-    "@types/styled-components": "^5.1.25",
     "eslint-config-prettier": "^6.12.0",
     "eslint-plugin-header": "^3.1.0",
     "eslint-plugin-import": "^2.22.0",

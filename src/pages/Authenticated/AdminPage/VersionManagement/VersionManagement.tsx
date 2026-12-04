@@ -15,7 +15,6 @@ import {
 import page from '../../../../commons/page'
 import errors from '../../../../commons/errors'
 import { VersionCard } from './VersionCard'
-import styled from 'styled-components'
 import { PanelCard } from '../PanelCard'
 import Label from '../../../../components/Typography/Label'
 import Button from '../../../../components/Buttons/Button'
@@ -46,19 +45,6 @@ const initialState: State = {
     versions: [],
   },
 }
-
-const Data = styled.div`
-  color: ${({ theme }) => theme.text.colorSecondary};
-  font-weight: 400;
-`
-
-const ReleaseNotes = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: ${({ theme }) => theme.text.colorSecondary};
-  font-size: ${({ theme }) => theme.common.fontSizeSmall};
-`
 
 export const VersionManagement = () => {
   const { info, localVersions, remoteVersions, downloadUi, downloadStatus, switchUi } = uiVersionManager
@@ -149,11 +135,11 @@ export const VersionManagement = () => {
       return undefined
     }
     return (
-      <ReleaseNotes>
+      <div className="flex flex-col items-start text-[12px] text-purple-500">
         {notes.split('\r\n').map((it, index) => (
           <p key={index}>{it}</p>
         ))}
-      </ReleaseNotes>
+      </div>
     )
   }
 
@@ -196,11 +182,11 @@ export const VersionManagement = () => {
       <div className="flex justify-center w-full gap-5">
         <div className="flex gap-1.5">
           <Label value="Bundled:" />
-          <Data>{state.ui.bundledVersion}</Data>
+          <div className="font-normal text-purple-500">{state.ui.bundledVersion}</div>
         </div>
         <div className="flex gap-1.5">
           <Label value="In use:" />
-          <Data>{state.ui.usedVersion}</Data>
+          <div className="font-normal text-purple-500">{state.ui.usedVersion}</div>
         </div>
       </div>
       <div className="flex w-full justify-center gap-2.5 my-2.5">

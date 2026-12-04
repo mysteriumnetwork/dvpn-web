@@ -13,148 +13,29 @@
 import { useState } from 'react'
 import { tequila } from '../../api/tequila'
 import { DEFAULT_USERNAME } from '../../constants/defaults'
-import styled from 'styled-components'
-import { InputGroup } from '../../components/Inputs/InputGroup'
-import { TextField } from '../../components/Inputs/TextField'
+import { LabeledInput } from '../../components/Inputs/LabeledInput'
 import { Form } from '../../components/Inputs/Form'
 import Button from '../../components/Buttons/Button'
 import errors from '../../commons/errors'
 import { ReactComponent as LoginLogo } from '../../assets/images/onboarding/login.svg'
-import { devices } from '../../theme/themes'
 import complexActions from '../../redux/complex.actions'
 import { MystnodesSSO } from './MystnodesSSO'
 import { DOCS_FORGOT_PASSWORD } from '../../constants/urls'
+import { Link } from '../../components/Common/Link'
 
 const { api } = tequila
 
-const Logo = styled(LoginLogo)`
-  height: 500px;
-  width: 500px;
-  @media ${devices.tablet} {
-    height: 300px;
-    width: 300px;
-  }
-  @media ${devices.mobileS} {
-    display: none;
-  }
-`
-const LogoContainer = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  @media ${devices.tablet} {
-    align-self: center;
-  }
-`
-const Page = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100vh;
-  width: 100vw;
-  align-items: center;
-  justify-content: center;
-  background-color: ${({ theme }) => theme.onboarding.bgOverlay};
-  @media ${devices.tablet} {
-    padding-top: 30px;
-  }
-`
-const Header = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-bottom: 40px;
-  @media ${devices.tablet} {
-    align-self: flex-start;
-  }
-`
-const SubTitle = styled.h1`
-  font-size: 80px;
-  margin-top: 0;
-  line-height: 80px;
-  color: ${({ theme }) => theme.text.colorMain};
-  @media ${devices.tablet} {
-    font-size: 60px;
-    line-height: 60px;
-  }
-  @media ${devices.mobileS} {
-    font-size: 40px;
-    line-height: 40px;
-  }
-`
-const Comment = styled.div`
-  color: ${({ theme }) => theme.text.colorMain};
-  margin-top: 10px;
-`
-const Title = styled.h1`
-  color: ${({ theme }) => theme.common.colorKey};
-  line-height: 88px;
-  font-size: 80px;
-  @media ${devices.tablet} {
-    text-align: left;
-    font-size: 60px;
-    line-height: 60px;
-  }
-  @media ${devices.mobileS} {
-    font-size: 40px;
-    line-height: 40px;
-  }
-`
-const Card = styled.div`
-  background-color: ${({ theme }) => theme.onboarding.bgCard};
-  box-shadow: 0 4px 50px rgba(0, 0, 0, 0.09);
-  border-radius: 30px;
-  height: 550px;
-  gap: 100px;
-  display: flex;
-  align-items: center;
-  padding: 40px;
-  @media ${devices.tablet} {
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 10px;
-    height: 710px;
-    width: 300px;
-    padding: 10px;
-  }
-`
-const Container = styled.div`
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  @media ${devices.tablet} {
-    justify-content: flex-start;
-    padding: 0 10px;
-    width: 100%;
-  }
-`
+const LOGO_CLASSES =
+  'block h-auto w-[min(100%,70vh)] max-w-[500px] aspect-[595/593] max-md:max-w-[220px] max-[430px]:max-w-40 ' +
+  '[@media(max-height:700px)_and_(max-width:767px)]:max-w-[120px] [@media(max-height:560px)_and_(max-width:767px)]:hidden'
 
-const Controls = styled.div`
-  margin-top: 20px;
-  gap: 16px;
-  display: flex;
-  @media ${devices.tablet} {
-    margin-bottom: 20px;
-  }
-`
-const Link = styled.a`
-  color: ${({ theme }) => theme.common.colorKey};
-  font-weight: 500;
-  text-decoration: none;
-  margin-left: 0.2em;
-`
-const Footer = styled.div`
-  display: flex;
-  margin-top: 20px;
-  justify-content: space-between;
-  align-items: center;
+const HEADING_CLASSES = 'm-0 text-[clamp(32px,min(14cqi,11vh),72px)] leading-[1.1]'
 
-  @media ${devices.tablet} {
-    align-items: flex-start;
-  }
-`
+const CONTROLS_CLASSES =
+  'mt-[clamp(20px,3vh,32px)] flex flex-wrap gap-3 [&>button]:w-auto [&>button]:flex-auto ' +
+  '[&>button:nth-child(2)>div:first-child]:w-auto ' +
+  'max-md:flex-nowrap max-md:[&>button:nth-child(2)]:flex-none'
+
 interface Props {
   onSuccess?: () => void
 }
@@ -183,37 +64,41 @@ const LoginPage = ({ onSuccess = () => {} }: Props) => {
   }
   return (
     <Form onSubmit={handleLogin}>
-      <Page>
-        <Card>
-          <LogoContainer>
-            <Logo />
-          </LogoContainer>
-          <Container>
-            <Header>
-              <Title>Welcome</Title>
-              <SubTitle>node runner!</SubTitle>
-              <Comment>Welcome Back! Please enter your Node UI password.</Comment>
-            </Header>
+      <div className="flex min-h-dvh w-full flex-col items-center justify-center bg-white-110 p-[clamp(16px,4vw,40px)]">
+        <div className="grid w-full max-w-[1100px] grid-cols-2 items-center gap-[clamp(24px,5vw,80px)] rounded-[clamp(20px,3vw,30px)] bg-white p-[clamp(20px,4vw,48px)] shadow-[0_4px_50px_rgba(0,0,0,0.09)] max-md:max-w-[520px] max-md:grid-cols-1 max-md:gap-4">
+          <div className="flex min-w-0 items-center justify-center">
+            <LoginLogo className={LOGO_CLASSES} />
+          </div>
+          <div className="flex min-w-0 flex-col justify-center [container-type:inline-size]">
+            <div className="mb-[clamp(16px,4vh,40px)] flex flex-col break-words">
+              <h1 className={`${HEADING_CLASSES} text-primary`}>Welcome</h1>
+              <h1 className={`${HEADING_CLASSES} text-purple-800`}>node runner!</h1>
+              <div className="mt-3 text-purple-800">Welcome Back! Please enter your Node UI password.</div>
+            </div>
 
-            <InputGroup
-              title="Password"
-              error={error}
+            <LabeledInput
+              label="Password"
+              errorMessage={error}
               fluid
-              input={<TextField type="password" error={inputError} value={password} onChange={handlePassword} />}
+              type="password"
+              isError={inputError}
+              value={password}
+              onChange={handlePassword}
+              errorMessagePadding={!!error}
             />
 
-            <Footer>
-              <Link href={DOCS_FORGOT_PASSWORD} target="_blank">
+            <div className="mt-2 flex justify-end">
+              <Link href={DOCS_FORGOT_PASSWORD} target="_blank" rel="noreferrer">
                 Forgot password?
               </Link>
-            </Footer>
-          </Container>
-        </Card>
-        <Controls>
-          <Button type="submit" variant="primary" label="LOGIN" loading={loading} />
-          <MystnodesSSO />
-        </Controls>
-      </Page>
+            </div>
+            <div className={CONTROLS_CLASSES}>
+              <Button type="submit" variant="primary" label="LOGIN" loading={loading} fluid />
+              <MystnodesSSO />
+            </div>
+          </div>
+        </div>
+      </div>
     </Form>
   )
 }

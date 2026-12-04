@@ -7,59 +7,10 @@
 import { LocalVersion, RemoteVersion } from '../../../../api/ui-version-management'
 import dates from '../../../../commons/dates'
 import Button from '../../../../components/Buttons/Button'
-import styled from 'styled-components'
-import { themeCommon } from '../../../../theme/themeCommon'
 import { ReactComponent as Triangle } from '../../../../assets/images/triangle-down.svg'
 import { useState } from 'react'
 
 const { date2human } = dates
-interface AccordionProps {
-  $show: boolean
-}
-const Card = styled.div`
-  padding: 20px;
-  border-radius: 20px;
-  background: ${({ theme }) => theme.adminPanel.bgCard};
-  gap: 10px;
-  width: 350px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-`
-const Arrow = styled(Triangle)<AccordionProps>`
-  transform: ${({ $show }) => $show && 'rotate(180deg)'};
-`
-const Row = styled.div`
-  display: flex;
-  gap: 15px;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-`
-const Status = styled.div`
-  color: ${themeCommon.colorKey};
-  font-size: ${({ theme }) => theme.common.fontSizeNormal};
-  font-weight: 700;
-`
-const Name = styled.div`
-  color: ${({ theme }) => theme.text.colorMain};
-  font-weight: 600;
-`
-const Date = styled.div`
-  color: ${({ theme }) => theme.text.colorSecondary};
-  font-size: ${({ theme }) => theme.common.fontSizeNormal};
-`
-const AccordionSwitch = styled.div`
-  display: flex;
-  color: ${({ theme }) => theme.text.colorSecondary};
-  align-items: center;
-  font-size: ${({ theme }) => theme.common.fontSizeSmall};
-  gap: 10px;
-  cursor: pointer;
-`
-const Accordion = styled.div<AccordionProps>`
-  display: ${({ $show }) => ($show ? 'flex' : 'none')};
-`
 interface Props {
   remote: RemoteVersion
   local?: LocalVersion
@@ -91,14 +42,14 @@ export const VersionCard = ({
   const [showNotes, setShowNotes] = useState(false)
   const handleAccordion = () => setShowNotes(!showNotes)
   return (
-    <Card key={remote.name}>
-      <Row>
+    <div key={remote.name} className="flex w-[350px] flex-col items-start gap-2.5 rounded-[20px] bg-white-110 p-5">
+      <div className="flex w-full items-center justify-between gap-[15px]">
         <div>
-          <Name>{remote.name}</Name>
-          <Status>
+          <div className="font-semibold text-purple-800">{remote.name}</div>
+          <div className="text-[14px] font-bold text-primary">
             {isBundled && 'bundled'}
             {preRelease && 'pre-release'}
-          </Status>
+          </div>
         </div>
 
         {canDownload && (
@@ -114,13 +65,13 @@ export const VersionCard = ({
         {canSwitchTo && (
           <Button loading={loading} onClick={onSwitchVersion} disabled={downloadInProgress} size="sm" label="Switch" />
         )}
-      </Row>
-      <Date>{date2human(remote.releasedAt)}</Date>
-      <AccordionSwitch onClick={handleAccordion}>
+      </div>
+      <div className="text-[14px] text-purple-500">{date2human(remote.releasedAt)}</div>
+      <div className="flex cursor-pointer items-center gap-2.5 text-[12px] text-purple-500" onClick={handleAccordion}>
         Show release notes
-        <Arrow $show={showNotes} />
-      </AccordionSwitch>
-      <Accordion $show={showNotes}>{releaseNotes ? releaseNotes : 'No notes for this release'}</Accordion>
-    </Card>
+        <Triangle className={showNotes ? 'rotate-180' : undefined} />
+      </div>
+      <div className={showNotes ? 'flex' : 'hidden'}>{releaseNotes ? releaseNotes : 'No notes for this release'}</div>
+    </div>
   )
 }

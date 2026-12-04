@@ -7,8 +7,6 @@
 import Button from '../../components/Buttons/Button'
 import { LogoDarkIcon } from '../../components/Icons/Icons'
 import { tequila } from '../../api/tequila'
-import { useMediaQuery } from 'react-responsive'
-import { media } from '../../commons/media'
 import { urls } from '../../commons/urls'
 import { useAppSelector } from '../../commons/hooks'
 import { selectors } from '../../redux/selectors'
@@ -22,7 +20,6 @@ const { initSSOAuth } = tequila
 export const MystnodesSSO = () => {
   const config = useAppSelector(selectors.currentConfig)
   const ssoDisabled = configs.isFeatureEnabled(config, FEATURES.SSO_HIDE.name)
-  const isDesktop = useMediaQuery(media.isDesktopQuery)
   const onClick = async () => {
     const { link } = await initSSOAuth(urls.featureAwareCurrentOrigin(config, ROUTES.AUTH_SSO, ANDROID_DEEPLINK_SSO))
     window.location.href = link
@@ -35,7 +32,8 @@ export const MystnodesSSO = () => {
           icon={<LogoDarkIcon className="size-6 min-w-6" />}
           variant="primary-outlined"
           type="button"
-          label={isDesktop ? 'Sign in with Mystnodes' : ''}
+          label="Sign in with Mystnodes"
+          className="max-md:[&>div:first-child]:mr-0 max-md:[&>span]:sr-only"
         />
       )}
     </>

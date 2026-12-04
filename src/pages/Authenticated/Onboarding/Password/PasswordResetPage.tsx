@@ -6,9 +6,7 @@
  */
 import { PasswordSetComponents } from './PasswordSetComponents'
 import React, { useState } from 'react'
-import { InputGroup } from '../../../../components/Inputs/InputGroup'
-import { TextField } from '../../../../components/Inputs/TextField'
-import styled from 'styled-components'
+import { LabeledInput } from '../../../../components/Inputs/LabeledInput'
 import { Form } from '../../../../components/Inputs/Form'
 import Button from '../../../../components/Buttons/Button'
 import { validatePassword } from '../../../../commons/passwords'
@@ -20,33 +18,10 @@ import errors from '../../../../commons/errors'
 import { tequila } from '../../../../api/tequila'
 import { InfoIcon } from '../../../../components/Icons/Icons'
 import { Tooltip } from '../../../../components/Tooltip/Tooltip'
-import { devices } from '../../../../theme/themes'
 
 const { api } = tequila
 
 const { Page, LockRow, GTitle, GSubTitle, GDescription, GradientCard, Welcome, WhiteCard } = PasswordSetComponents
-
-const PasswordInputs = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-`
-
-const ToolTipIcon = styled(InfoIcon)`
-  height: 20px;
-  width: 20px;
-`
-
-const TooltipContent = styled.div`
-  max-width: 400px;
-  line-height: 26px;
-
-  @media ${devices.tablet} {
-    max-width: fit-content;
-    width: 300px;
-  }
-`
 
 interface State {
   password: string
@@ -102,57 +77,51 @@ export const PasswordResetPage = () => {
         <WhiteCard>
           <Welcome />
           <GradientCard>
-            <GTitle $textAlign="center">Password Reset</GTitle>
+            <GTitle className="text-center">Password Reset</GTitle>
             <GSubTitle>
               Create Password{' '}
               <Tooltip
                 content={
-                  <TooltipContent>
+                  <div className="max-w-[400px] leading-[26px] max-md:w-[300px] max-md:max-w-fit">
                     Please set your Node Web UI password. It gives you protected external access to the node from the
-                    local network or the Internet. You can always reset the Web UI password locally, by deleting the:{' '}
+                    local network or the Internet. You can always reset the Web UI password locally, by deleting the{' '}
                     <b>
                       <i>nodeui-pass</i>
                     </b>{' '}
                     file in your Node data directory. Your password must contain at least 10 characters.
-                  </TooltipContent>
+                  </div>
                 }
               >
-                <ToolTipIcon />
+                <InfoIcon className="size-5" />
               </Tooltip>
             </GSubTitle>
             <GDescription>
               Please set your Node UI password. Your password must contain at least 10 characters.
             </GDescription>
-            <PasswordInputs>
-              <InputGroup
-                error={state.passwordError}
-                title="Password"
-                fluid={true}
-                input={
-                  <TextField
-                    error={passwordError}
-                    type="password"
-                    value={state.password}
-                    onChange={handlePassword}
-                    disabled={loading}
-                  />
-                }
-              />
-              <InputGroup
-                error={state.passwordError}
-                title="Confirm password"
+            <div className="flex w-full flex-col gap-5">
+              <LabeledInput
+                errorMessage={state.passwordError}
+                label="Password"
                 fluid
-                input={
-                  <TextField
-                    error={passwordError}
-                    type="password"
-                    value={state.confirmPassword}
-                    onChange={handleConfirmPassword}
-                    disabled={loading}
-                  />
-                }
+                isError={passwordError}
+                type="password"
+                value={state.password}
+                onChange={handlePassword}
+                disabled={loading}
+                errorMessagePadding={!!state.passwordError}
               />
-            </PasswordInputs>
+              <LabeledInput
+                errorMessage={state.passwordError}
+                label="Confirm password"
+                fluid
+                isError={passwordError}
+                type="password"
+                value={state.confirmPassword}
+                onChange={handleConfirmPassword}
+                disabled={loading}
+                errorMessagePadding={!!state.passwordError}
+              />
+            </div>
             <Button loading={loading} type="submit" fluid className="md:max-w-72" label="CONFIRM" />
             <LockRow />
           </GradientCard>

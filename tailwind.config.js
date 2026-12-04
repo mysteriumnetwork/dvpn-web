@@ -3,27 +3,23 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["Ubuntu", "sans-serif"],
+      },
       colors: {
-        light: {
-          main: "#3C3857",
-          secondary: "#5A597D",
-        },
-        dark: {
-          main: "#F6F6FA",
-          secondary: "#9090BB",
-        },
-
         primary: "#d61f85",
         primaryLight: "#ed5bac",
         purple: {
           300: "#9090BB", // colorGrayBlue
           500: "#5A597D", // colorGrayBlue2
+          800: "#3C3857", // colorDarkBlue
         },
         blue: {
           175: "#AFC9D6",
           225: "#94A2B8",
           475: "#5C7D8D",
           750: "#254E62",
+          325: "#5BB1EF",
           850: "#0D3A4F",
         },
         gray: {
@@ -49,6 +45,7 @@ module.exports = {
           25: "#F1F1F1",
           50: "#F5FBFF",
           75: "#E9F7FF",
+          110: "#F6F6F6",
           125: "#fafafa",
           150: "#F1F5F9",
           175: "#DAE2E8",

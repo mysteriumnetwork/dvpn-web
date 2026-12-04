@@ -7,8 +7,6 @@
 import React, { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
-import { NodeThemeProvider } from './NodeThemeProvider'
-import { GlobalStyle } from './GlobalStyle'
 import { Hotkeys } from './Authenticated/Components/Hotkeys/Hotkeys'
 import { IntercomLoader } from '../intercom/IntercomLoader'
 import { GeneratedPasswordModal } from './components/Modals/GeneratedPasswordModal'
@@ -23,18 +21,15 @@ export const Layout = () => {
     <StateInitializer>
       <StateLoadingBarrier>
         <NodeHealthcheckBarrier>
-          <NodeThemeProvider>
-            <GlobalStyle />
-            <Hotkeys />
-            <IntercomLoader />
-            <Suspense>
-              <GeneratedPasswordModal />
-            </Suspense>
-            <Suspense>
-              <ToastContainer limit={6} icon={false} hideProgressBar position="bottom-right" />
-            </Suspense>
-            <Outlet />
-          </NodeThemeProvider>
+          <Hotkeys />
+          <IntercomLoader />
+          <Suspense>
+            <GeneratedPasswordModal />
+          </Suspense>
+          <Suspense>
+            <ToastContainer limit={6} icon={false} hideProgressBar position="bottom-right" />
+          </Suspense>
+          <Outlet />
         </NodeHealthcheckBarrier>
       </StateLoadingBarrier>
     </StateInitializer>

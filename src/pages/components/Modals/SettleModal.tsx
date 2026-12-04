@@ -13,7 +13,7 @@ import Button from '../../../components/Buttons/Button'
 import { LabeledInput } from '../../../components/Inputs/LabeledInput'
 import Link from '../../../components/Links/Link'
 import ErrorMessage from '../../../components/Typography/ErrorMessage'
-import ModalV2 from '../../../components/Modals/ModalV2'
+import Modal from '../../../components/Modals/Modal'
 import toasts from '../../../commons/toasts'
 import { useAppDispatch, useAppSelector } from '../../../commons/hooks'
 import { myst } from '../../../commons/mysts'
@@ -115,7 +115,7 @@ export const SettleModal = observer(({ show, onClose = () => {}, onSave = () => 
 
   const showErrors = state.errors.length > 0
   return (
-    <ModalV2 isOpen={show} title="Settle" onClose={onClose} size="lg">
+    <Modal isOpen={show} title="Settle" onClose={onClose} size="lg">
       <LabeledInput label="External wallet address" value={beneficiaryStore.address} className="mb-4" fluid disabled />
       <div className="text-sm font-normal text-blue-850 mb-5">
         To set or change wallet address please follow this{' '}
@@ -163,7 +163,7 @@ export const SettleModal = observer(({ show, onClose = () => {}, onSave = () => 
         />
         <Button label="Cancel" variant="secondary-outlined" onClick={onClose} />
       </div>
-    </ModalV2>
+    </Modal>
   )
 })
 

@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 import { PaymentOrder } from 'mysterium-vpn-js'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { ReactNode, useEffect, useMemo, useState } from 'react'
 import { tequila } from '../../../../../../api/tequila'
 import location, { stateNames } from '../../../../../../commons/location'
 import errors from '../../../../../../commons/errors'
@@ -13,88 +13,26 @@ import { selectors } from '../../../../../../redux/selectors'
 import { validateAndReturnCheckoutUrl } from './fiat'
 import { GatewayProps } from './types'
 import { useAppSelector } from '../../../../../../commons/hooks'
-import { CircularSpinner } from '../../../../../../components/CircularSpinner/CircularSpinner'
-import { Button } from '../../../../../../components/Inputs/Button'
+import { Button } from '../../../../../../components/Buttons/Button'
 import { Select } from '../../../../../../components/Inputs/Select'
 import { Option } from '../../../../../../types/common'
-import styled from 'styled-components'
-import { gatewayDescriptor } from '../../gateways'
-import { InputGroup } from '../../../../../../components/Inputs/InputGroup'
+import { findUnfinishedOrder, gatewayDescriptor } from '../../gateways'
 import gatewaysUtils from './gateways.utils'
 import { InvoiceLink } from './Components/InvoiceLink'
 import { WaitingFiatPayment } from './Components/WaitingFiatPayment'
-import { devices } from '../../../../../../theme/themes'
+import { StepLoading } from './Components/StepLoading'
+import { UnfinishedOrderNote } from './Components/UnfinishedOrderNote'
 
 const { parseToastError } = errors
 const { countryNames } = location
 const { api } = tequila
 
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 100%;
-`
-
-const FlexGrow = styled.div`
-  flex-grow: 1;
-`
-
-const Spinner = styled(CircularSpinner)`
-  width: 50px;
-  height: 50px;
-  align-self: center;
-  justify-self: center;
-  top: 50%;
-`
-
-const Title = styled.div`
-  display: flex;
-  color: ${({ theme }) => theme.text.colorSecondary};
-  font-size: ${({ theme }) => theme.common.fontSizeHumongous};
-  font-weight: 600;
-  @media ${devices.tablet} {
-    font-size: ${({ theme }) => theme.common.fontSizeHuge};
-  }
-`
-
-const Description = styled.div`
-  display: flex;
-  margin-top: 30px;
-  font-weight: 400;
-  font-size: ${({ theme }) => theme.common.fontSizeNormal};
-  line-height: 22px;
-  color: ${({ theme }) => theme.text.colorMain};
-  @media ${devices.tablet} {
-    margin-top: 10px;
-  }
-`
-
-const Note = styled.div`
-  margin-top: 8px;
-  font-size: ${({ theme }) => theme.common.fontSizeSmall};
-  color: ${({ theme }) => theme.text.colorSecondary};
-`
-const InvoiceContainer = styled.div`
-  margin-top: 5px;
-`
-const Controls = styled.div`
-  margin-top: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  @media ${devices.tablet} {
-    gap: 16px;
-    flex-direction: row;
-    padding-bottom: 20px;
-  }
-`
-
-const Input = styled.div`
-  margin-top: 8px;
-`
+const SelectField = ({ label, children }: { label: string; children: ReactNode }) => (
+  <label className="flex w-full flex-col gap-2">
+    <span className="text-base font-bold text-blue-850">{label}</span>
+    {children}
+  </label>
+)
 
 const PROJECT_ID = 'mystnodes'
 
@@ -106,6 +44,7 @@ interface State {
   redirected: boolean
   order?: PaymentOrder
   isLoadingPayNow: boolean
+  blockingOrder?: PaymentOrder
 }
 
 const initialState: State = {
@@ -116,7 +55,14 @@ const initialState: State = {
   isLoadingPayNow: false,
 }
 
-const Gateway = ({ payments: { isCompleted }, next, gateway, back }: GatewayProps) => {
+const Gateway = ({
+  payments: { isCompleted },
+  next,
+  gateway,
+  back,
+  selectGateway,
+  availableGateways,
+}: GatewayProps) => {
   const { name: gatewayName } = gateway
 
   const identity = useAppSelector(selectors.currentIdentity)
@@ -142,6 +88,8 @@ const Gateway = ({ payments: { isCompleted }, next, gateway, back }: GatewayProp
           taxCountry,
           order,
           redirected: order !== undefined,
+          // another gateway's unfinished order blocks creating one here
+          blockingOrder: order ? undefined : findUnfinishedOrder(orders, availableGateways, gatewayName),
         }))
       } catch (e: any) {
         parseToastError(e)
@@ -208,60 +156,81 @@ const Gateway = ({ payments: { isCompleted }, next, gateway, back }: GatewayProp
       return false
     }
 
-    if (redirected) {
-      return false
-    }
-
-    return true
+    return !redirected
   })()
 
   if (loading) {
-    return (
-      <Content>
-        <Spinner />
-      </Content>
-    )
+    return <StepLoading />
   }
 
   const { title, description, note } = gatewayDescriptor(gatewayName)
 
-  return (
-    <Content>
-      <Title>{title}</Title>
-      <Description>{description}</Description>
-      <Input>
-        <InputGroup
-          title="Country"
-          input={
-            <Select options={countryOptions} value={taxCountry} onChange={(o) => handleTaxCountryChange(o as Option)} />
-          }
-        />
-      </Input>
-      {taxCountry.value === 'US' && (
-        <Input>
-          <InputGroup
-            title="State"
-            input={
-              <Select options={stateOptions} value={taxState} onChange={(o) => handleTaxStateChange(o as Option)} />
-            }
-          />
-        </Input>
-      )}
-      <Note>{note}</Note>
-      <FlexGrow />
-      <InvoiceContainer>
-        <WaitingFiatPayment handlePayNow={handlePayNow} visible={showPayNow} isCompleted={isCompleted} />
+  if (state.blockingOrder) {
+    const blockingGateway = state.blockingOrder.gatewayName
+    return (
+      <div className="flex size-full min-w-0 flex-col">
+        <div className="flex text-[32px] font-semibold text-purple-500 max-md:text-[24px]">{title}</div>
+        <UnfinishedOrderNote gatewayName={blockingGateway} className="mt-[30px] max-md:mt-2.5" />
+        <div className="grow" />
+        <div className="mt-4 flex flex-col items-center justify-center gap-2.5 max-md:flex-row max-md:flex-wrap max-md:gap-4 max-md:pb-5">
+          {selectGateway && (
+            <Button
+              label={`Continue with ${gatewayDescriptor(blockingGateway).paymentName ?? blockingGateway}`}
+              variant="primary"
+              size="sm"
+              fluid
+              onClick={() => selectGateway(blockingGateway)}
+            />
+          )}
+          <Button onClick={back} variant="primary-outlined" size="sm" label="Back To Payment Method" fluid />
+        </div>
+      </div>
+    )
+  }
 
+  return (
+    <div className="flex size-full min-w-0 flex-col">
+      <div className="flex text-[32px] font-semibold text-purple-500 justify-center max-md:text-[24px]">{title}</div>
+      <div className="mt-[30px] text-[14px] leading-[22px] text-purple-800 max-md:mt-2.5">{description}</div>
+      <div className="mt-5">
+        <SelectField label="Country">
+          <Select options={countryOptions} value={taxCountry} onChange={(o) => handleTaxCountryChange(o as Option)} />
+        </SelectField>
+      </div>
+      {taxCountry.value === 'US' && (
+        <div className="mt-2">
+          <SelectField label="State">
+            <Select options={stateOptions} value={taxState} onChange={(o) => handleTaxStateChange(o as Option)} />
+          </SelectField>
+        </div>
+      )}
+      <div className="mt-2 text-[12px] text-purple-500">{note}</div>
+      <div className="grow" />
+      <div className="mt-5">
+        <WaitingFiatPayment
+          handlePayNow={handlePayNow}
+          visible={showPayNow}
+          isCompleted={isCompleted}
+          gatewayName={gatewayName}
+          retryLoading={state.isLoadingPayNow}
+        />
         <InvoiceLink identity={identity.id} isCompleted={isCompleted} />
-      </InvoiceContainer>
-      <Controls>
+      </div>
+      <div className="mt-4 flex flex-col items-center justify-center gap-2.5 max-md:flex-row max-md:flex-wrap max-md:gap-4 max-md:pb-5">
         {showPayNow && (
-          <Button rounded onClick={handlePayNow} loading={state.isLoadingPayNow} size="medium" label="Pay 1 USD" />
+          <Button
+            label="Pay 1 USD"
+            variant="primary"
+            size="sm"
+            fluid
+            onClick={handlePayNow}
+            loading={state.isLoadingPayNow}
+          />
         )}
-        {isCompleted && <Button label="Next" rounded onClick={next} />}
-        <Button onClick={back} variant="outlined" rounded label="Back To Payment Method" />
-      </Controls>
-    </Content>
+        {isCompleted && <Button label="Next" size="sm" variant="primary" fluid onClick={next} />}
+        <Button onClick={back} variant="primary-outlined" size="sm" label="Back To Payment Method" fluid />
+      </div>
+    </div>
   )
 }
 

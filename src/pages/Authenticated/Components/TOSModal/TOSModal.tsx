@@ -7,64 +7,15 @@
 
 // @ts-ignore
 import { TermsExitNode } from '@mysteriumnetwork/terms'
-import { Modal } from '../../../../components/Modals/Modal'
-import styled from 'styled-components'
+import ReactHtmlParser from 'react-html-parser'
 import showdown from 'showdown'
 import { ReactComponent as InfoIcon } from '../../../../assets/images/info-big.svg'
-import ReactHtmlParser from 'react-html-parser'
-import { Button } from '../../../../components/Inputs/Button'
-import { devices } from '../../../../theme/themes'
-import complexActions from '../../../../redux/complex.actions'
+import { Modal } from '../../../../components/Modals/Modal'
+import { Button } from '../../../../components/Buttons/Button'
 import zIndexes from '../../../../constants/z-indexes'
+import { TERMS } from '../../../../constants/urls'
+import complexActions from '../../../../redux/complex.actions'
 
-const Note = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: ${({ theme }) => theme.common.colorKey};
-  font-size: ${({ theme }) => theme.common.fontSizeBig};
-  &:nth-of-type(1) {
-    margin-top: 20px;
-  }
-  @media ${devices.tablet} {
-    font-size: ${({ theme }) => theme.common.fontSizeNormal};
-    text-align: center;
-    display: inline-block;
-    padding: 0 15px;
-  }
-`
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  width: 100%;
-  box-sizing: border-box;
-  height: 100%;
-`
-const Footer = styled.div`
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-`
-const Container = styled.div`
-  width: 90%;
-  overflow: auto;
-  max-height: 200px;
-  max-width: 90%;
-  font-weight: 500;
-  font-size: ${({ theme }) => theme.common.fontSizeSmall};
-  color: ${({ theme }) => theme.TOSModal.textColor};
-  display: flex;
-  flex-direction: column;
-  align-items: baseline;
-  justify-content: flex-start;
-`
-const Link = styled.a`
-  display: inline;
-  color: ${({ theme }) => theme.common.colorKey};
-  margin-left: 0.25em;
-`
 interface Props {
   show: boolean
   hideAgree?: boolean
@@ -80,35 +31,54 @@ export const TOSModal = ({ show = false, onClose, hideAgree, onCloseLabel }: Pro
   }
   return (
     <Modal
-      disableBackdrop
-      disableX
-      show={show}
+      isOpen={show}
+      dismissible={false}
+      size="lg"
       zIndex={zIndexes.onboardingModal}
-      title="Terms and Conditions Update"
-      icon={<InfoIcon />}
+      title={
+        <div className="flex flex-col items-center gap-3 text-center">
+          <InfoIcon />
+          Terms and Conditions
+        </div>
+      }
     >
-      <Content>
-        <Note>We have updated our Terms and Conditions. Please click agree to access NODE UI</Note>
-        <Note>
-          You can always find our terms and conditions on
-          <Link href="https://my.mystnodes.com/terms" target="_blank">
-            my.mystnodes.com/terms
-          </Link>
-        </Note>
-        <Container>{ReactHtmlParser(termsHtml)}</Container>
-        <Footer>
-          {onClose && <Button label={onCloseLabel || 'Cancel'} rounded variant={'outlined'} onClick={onClose} />}
+      <div className="flex flex-col items-center w-full h-full max-md:flex-1 max-md:min-h-0">
+        {!hideAgree && (
+          <div className="mt-5 px-[15px] text-center text-sm text-primary md:px-0 md:text-lg">
+            Please click agree to access Node UI
+          </div>
+        )}
+        <div className="my-5 px-[15px] text-center text-sm text-primary md:px-0 md:text-lg">
+          You can also find it{' '}
+          <a className="text-primary underline underline-offset-2" href={TERMS} target="_blank" rel="noreferrer">
+            here
+          </a>
+        </div>
+        <div className="flex flex-col items-baseline justify-start w-[90%] max-h-[200px] overflow-auto text-xs font-medium text-purple-800 max-md:flex-1 max-md:min-h-0 max-md:max-h-none">
+          {ReactHtmlParser(termsHtml)}
+        </div>
+        <div className="flex justify-center gap-5 mt-5">
+          {onClose && (
+            <Button
+              label={onCloseLabel || 'Cancel'}
+              variant="outlined"
+              size="sm"
+              className="rounded-full"
+              onClick={onClose}
+            />
+          )}
           {!hideAgree && (
             <Button
               label="Agree"
-              rounded
+              size="sm"
+              className="rounded-full"
               onClick={() => {
                 agree()
               }}
             />
           )}
-        </Footer>
-      </Content>
+        </div>
+      </div>
     </Modal>
   )
 }

@@ -13,7 +13,6 @@ export const ADVANCED_ONBOARDING = '/advanced-onboarding'
 export const SETTINGS = '/settings'
 export const ERROR = '/error'
 export const ADMIN = '/admin'
-export const STORYBOOK = '/storybook'
 export const AUTH_SSO = '/auth-sso'
 export const CLAIM = '/node-claim'
 export const CLICKBOARDING = '/clickboarding'
@@ -34,7 +33,6 @@ const ROUTES = {
   SETTINGS,
   ERROR,
   ADMIN,
-  STORYBOOK,
   AUTH_SSO,
   CLICKBOARDING,
   CLAIM,

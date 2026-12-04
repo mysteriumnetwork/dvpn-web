@@ -11,9 +11,7 @@ import ROUTES from '../../../../constants/routes'
 import { InternalLink, Link } from '../../../../components/Common/Link'
 import { useIsFeatureEnabled } from '../../../../commons/hooks'
 import FEATURES from '../../../../commons/features'
-import { InputGroup } from '../../../../components/Inputs/InputGroup'
-import { TextField } from '../../../../components/Inputs/TextField'
-import styled from 'styled-components'
+import { LabeledInput } from '../../../../components/Inputs/LabeledInput'
 import { useLocation } from 'react-router-dom'
 import { Form } from '../../../../components/Inputs/Form'
 import { validatePassword } from '../../../../commons/passwords'
@@ -26,7 +24,6 @@ import errors from '../../../../commons/errors'
 import { tequila } from '../../../../api/tequila'
 import { InfoIcon } from '../../../../components/Icons/Icons'
 import { Tooltip } from '../../../../components/Tooltip/Tooltip'
-import { devices } from '../../../../theme/themes'
 import { events } from '../../../../commons/events'
 import Button from '../../../../components/Buttons/Button'
 
@@ -34,32 +31,16 @@ const { api } = tequila
 
 const { Page, LockRow, GTitle, GSubTitle, GDescription, GradientCard, Welcome, WhiteCard } = PasswordSetComponents
 
-const PasswordInputs = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-`
-
 const useQuery = () => {
   const { search } = useLocation()
   return React.useMemo(() => new URLSearchParams(search), [search])
 }
 
-const TooltipContent = styled.div`
-  max-width: 400px;
-  line-height: 26px;
-
-  @media ${devices.tablet} {
-    max-width: fit-content;
-    width: 300px;
-  }
-`
-
 interface State {
   password: string
   confirmPassword: string
   agreeTos: boolean
+  tosError: boolean
   mmnApiKey: string
   mmnError: string
   passwordError: string
@@ -69,6 +50,7 @@ const INITIAL_STATE: State = {
   password: '',
   confirmPassword: '',
   agreeTos: false,
+  tosError: false,
   mmnApiKey: '',
   mmnError: '',
   passwordError: '',
@@ -123,6 +105,7 @@ export const AdvancedBoardingPage = () => {
     }
 
     if (!state.agreeTos) {
+      setState((p) => ({ ...p, tosError: true }))
       toasts.toastError('You must agree to Terms and Conditions to proceed')
       return
     }
@@ -156,92 +139,89 @@ export const AdvancedBoardingPage = () => {
         <WhiteCard>
           <Welcome />
           <GradientCard>
-            <GTitle $textAlign="center">Advanced onboarding</GTitle>
-            <GSubTitle>
-              Create Password{' '}
-              <Tooltip
-                content={
-                  <TooltipContent>
-                    Please set your Node Web UI password. It gives you protected external access to the node from the
-                    local network or the Internet. You can always reset the Web UI password locally, by deleting the:{' '}
-                    <b>
-                      <i>nodeui-pass</i>
-                    </b>{' '}
-                    file in your Node data directory. Your password must contain at least 10 characters.
-                  </TooltipContent>
-                }
-              >
-                <div>
-                  <InfoIcon className="text-blue-225 size-4" />
-                </div>
-              </Tooltip>
-            </GSubTitle>
-            <GDescription>
-              Please set your Node UI password. Your password must contain at least 10 characters.
-            </GDescription>
-            <PasswordInputs>
-              <InputGroup
-                error={state.passwordError}
-                title="Password"
-                fluid={true}
-                input={
-                  <TextField
-                    error={passwordError}
-                    type="password"
-                    value={state.password}
-                    onChange={handlePassword}
-                    disabled={loading}
-                  />
-                }
-              />
-              <InputGroup
-                error={state.passwordError}
-                title="Confirm password"
+            <GTitle className="text-center">Advanced Onboarding</GTitle>
+            <div className="flex w-full flex-col gap-2">
+              <GSubTitle>
+                Create password{' '}
+                <Tooltip
+                  content={
+                    <div className="max-w-[400px] max-md:w-[300px] max-md:max-w-fit">
+                      Please set your Node Web UI password. It gives you protected external access to the node from the
+                      local network or the Internet. You can always reset the Web UI password locally, by deleting the{' '}
+                      <b>
+                        <i>nodeui-pass</i>
+                      </b>{' '}
+                      file in your Node data directory. Your password must contain at least 10 characters.
+                    </div>
+                  }
+                >
+                  <div>
+                    <InfoIcon className="text-blue-225 size-4" />
+                  </div>
+                </Tooltip>
+              </GSubTitle>
+              <GDescription>
+                Please set your Node UI password. Your password must contain at least 10 characters.
+              </GDescription>
+            </div>
+            <div className="grid w-full grid-cols-2 gap-[clamp(12px,2vh,20px)] max-md:grid-cols-1">
+              <LabeledInput
+                errorMessage={state.passwordError}
+                label="Password"
                 fluid
-                input={
-                  <TextField
-                    error={passwordError}
-                    type="password"
-                    value={state.confirmPassword}
-                    onChange={handleConfirmPassword}
-                    disabled={loading}
-                  />
-                }
+                isError={passwordError}
+                type="password"
+                value={state.password}
+                onChange={handlePassword}
+                disabled={loading}
+                errorMessagePadding={!!state.passwordError}
               />
-            </PasswordInputs>
-            <GSubTitle>Connect your Nodes whit my.mystnodes.com</GSubTitle>
-            <GDescription>
-              To manage your node and view statistic on{' '}
-              <Link href="https://my.mystnodes.com" target="_blank">
-                my.mystnodes.com
-              </Link>
-              , enter your API key obtained from{' '}
-              <Link href="https://my.mystnodes.com/me" target="_blank">
-                my.mystnodes.com/me
-              </Link>
-              . As a first time user,you may be eligible for a free node registration.
-            </GDescription>
-            <InputGroup
-              error={state.mmnError}
+              <LabeledInput
+                errorMessage={state.passwordError}
+                label="Confirm password"
+                fluid
+                isError={passwordError}
+                type="password"
+                value={state.confirmPassword}
+                onChange={handleConfirmPassword}
+                disabled={loading}
+                errorMessagePadding={!!state.passwordError}
+              />
+            </div>
+            <div className="flex w-full flex-col gap-2">
+              <GSubTitle>Connect your Nodes with my.mystnodes.com</GSubTitle>
+              <GDescription>
+                To manage your Node and view statistics on{' '}
+                <Link href="https://my.mystnodes.com" target="_blank">
+                  my.mystnodes.com
+                </Link>
+                , enter your API key obtained from{' '}
+                <Link href="https://my.mystnodes.com/me" target="_blank">
+                  my.mystnodes.com/me
+                </Link>
+                . As a first time user, you may be eligible for a free Node registration.
+              </GDescription>
+            </div>
+            <LabeledInput
+              label="API key"
+              errorMessage={state.mmnError}
               fluid
-              input={
-                <TextField
-                  disabled={mmnApiKey !== null || loading}
-                  error={mmnError}
-                  value={state.mmnApiKey}
-                  onChange={handleClaim}
-                />
-              }
+              disabled={mmnApiKey !== null || loading}
+              isError={mmnError}
+              value={state.mmnApiKey}
+              onChange={handleClaim}
+              errorMessagePadding={!!state.mmnError}
             />
             <TOS
               onAgree={(checked) => {
-                setState((p) => ({ ...p, agreeTos: checked }))
+                setState((p) => ({ ...p, agreeTos: checked, tosError: checked ? false : p.tosError }))
               }}
               isAgreed={state.agreeTos}
+              isError={state.tosError}
             />
             <Button loading={loading} fluid className="md:max-w-72" type="submit" label="CONFIRM" />
             {!isClickBoardDisabled && (
-              <GDescription $textAlign="center">
+              <GDescription className="text-center">
                 Easy setup? <InternalLink to={ROUTES.QUICK_ONBOARDING + location.search}>Quick onboarding</InternalLink>
               </GDescription>
             )}

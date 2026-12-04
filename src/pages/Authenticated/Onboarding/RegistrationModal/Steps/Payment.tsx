@@ -4,10 +4,10 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import React, { Suspense, useEffect, useMemo, useState } from 'react'
-import styled from 'styled-components'
+import React, { ComponentType, LazyExoticComponent, Suspense, useEffect, useState } from 'react'
 import { RegistrationPaymentResponse, Tokens } from 'mysterium-vpn-js'
 import { tequila } from '../../../../../api/tequila'
+import errors from '../../../../../commons/errors'
 import { GatewayProps } from './Gateways/types'
 import { RegistrationStepProps } from '../types'
 import { gatewayDescriptor } from '../gateways'
@@ -19,16 +19,16 @@ import BigNumber from 'bignumber.js'
 
 const { api } = tequila
 
-const Content = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-`
+const GATEWAY_COMPONENTS: Record<string, LazyExoticComponent<ComponentType<GatewayProps>>> = {
+  Direct: React.lazy(() => import('./Gateways/Direct')),
+  Gateway: React.lazy(() => import('./Gateways/Gateway')),
+  Empty: React.lazy(() => import('./Gateways/Empty')),
+}
 
 const isPaid = (balance: Tokens, registrationPayment: RegistrationPaymentResponse, feeEther: string): boolean =>
   myst.toEtherBig(balance.wei).gte(feeEther) || registrationPayment.paid
 
-const Payment = ({ gateway, allGateways, back, next }: RegistrationStepProps) => {
+const Payment = ({ gateway, allGateways, back, next, selectGateway }: RegistrationStepProps) => {
   const identity = useAppSelector(selectors.currentIdentity)
   const fees = useAppSelector(selectors.fees)
   const {
@@ -42,20 +42,24 @@ const Payment = ({ gateway, allGateways, back, next }: RegistrationStepProps) =>
     .dp(2, BigNumber.ROUND_UP)
 
   const [registrationPayment, setRegistrationPayment] = useState<RegistrationPaymentResponse>({ paid: false })
+  const [isCheckingPayment, setIsCheckingPayment] = useState(true)
 
-  const Gateway = useMemo(
-    () => React.lazy(() => import(`./Gateways/${gatewayDescriptor(gateway).component}`)),
-    [gateway],
-  )
+  const Gateway = GATEWAY_COMPONENTS[gatewayDescriptor(gateway).component] ?? GATEWAY_COMPONENTS.Empty
 
   useEffect(() => {
     const skipIfPaid = async () => {
-      const [registrationPayment] = await Promise.all([
-        api.payment.registrationPayment(identity.id),
-        api.identityBalanceRefresh(identity.id),
-      ])
-      if (!isEmptyFees && isPaid(identity.balanceTokens, registrationPayment, registration.ether)) {
-        next()
+      try {
+        const [registrationPayment] = await Promise.all([
+          api.payment.registrationPayment(identity.id),
+          api.identityBalanceRefresh(identity.id),
+        ])
+        if (!isEmptyFees && isPaid(identity.balanceTokens, registrationPayment, registration.ether)) {
+          next()
+        }
+      } catch (err: any) {
+        errors.parseToastError(err)
+      } finally {
+        setIsCheckingPayment(false)
       }
     }
     skipIfPaid()
@@ -82,17 +86,23 @@ const Payment = ({ gateway, allGateways, back, next }: RegistrationStepProps) =>
 
   const gatewayProps: GatewayProps = {
     gateway: allGateways.find((gw) => gw.name === gateway)!,
-    payments: { isCompleted: isRegistrationPaymentReceived, amountRequiredWei: myst.toWeiBig(minimalAmountEther) },
+    payments: {
+      isCompleted: isRegistrationPaymentReceived,
+      isLoading: isCheckingPayment,
+      amountRequiredWei: myst.toWeiBig(minimalAmountEther),
+    },
     back,
     next,
+    selectGateway,
+    availableGateways: allGateways.map((gw) => gw.name),
   }
 
   return (
-    <Content>
+    <div className="flex w-full min-w-0 flex-col">
       <Suspense>
-        <Gateway {...gatewayProps} />
+        <Gateway key={gateway} {...gatewayProps} />
       </Suspense>
-    </Content>
+    </div>
   )
 }
 

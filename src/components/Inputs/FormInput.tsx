@@ -55,7 +55,7 @@ export const FormInput = ({
   const [isFocused, setIsFocused] = useState(false)
 
   return (
-    <div className={twMerge('w-full', errorMessagePadding && 'mb-6')}>
+    <div className={twMerge('relative w-full', errorMessagePadding && 'mb-6')}>
       <div className={twMerge('flex items-center', 'text-gray-25', !fluid && 'w-fit')}>
         <input
           id={id}
@@ -112,7 +112,7 @@ export const FormInput = ({
           </div>
         )}
       </div>
-      {isError && errorMessage && <ErrorMessage className="absolute block mt-1" value={errorMessage} />}
+      {isError && errorMessage && <ErrorMessage className="absolute inset-x-0 block mt-1" value={errorMessage} />}
     </div>
   )
 }

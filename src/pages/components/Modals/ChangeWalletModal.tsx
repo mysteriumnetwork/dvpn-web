@@ -7,7 +7,7 @@
 import { makeAutoObservable } from 'mobx'
 import { observer } from 'mobx-react-lite'
 import { twMerge } from 'tailwind-merge'
-import ModalV2 from '../../../components/Modals/ModalV2'
+import Modal from '../../../components/Modals/Modal'
 import Card from '../../../components/Cards/Card'
 import Button from '../../../components/Buttons/Button'
 import { LabeledInput } from '../../../components/Inputs/LabeledInput'
@@ -57,7 +57,7 @@ export const ChangeWalletModal = observer(({ onClose = () => {}, show, error, on
   }
 
   return (
-    <ModalV2 title="Change settlement wallet" size="lg" onClose={onClose} isOpen={show}>
+    <Modal title="Change settlement wallet" size="lg" onClose={onClose} isOpen={show}>
       <Card className="flex flex-row border border-gray-75 py-2.5 mb-6 items-center">
         <div
           className={twMerge(
@@ -104,6 +104,6 @@ export const ChangeWalletModal = observer(({ onClose = () => {}, show, error, on
           />
         </div>
       </form>
-    </ModalV2>
+    </Modal>
   )
 })

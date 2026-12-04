@@ -17,7 +17,7 @@ export const ContentContainer = ({ wide, className, children }: PropsWithChildre
     <div
       className={twMerge(
         'px-5 w-full max-w-[585px] mx-auto pt-8 md:pt-12 pb-16 md:pb-24',
-        wide && 'w-9/12 max-w-7xl',
+        wide && 'xl:w-9/12 xl:max-w-7xl',
         className,
       )}
     >

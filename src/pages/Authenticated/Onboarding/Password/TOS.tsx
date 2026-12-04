@@ -12,29 +12,35 @@ import complexActions from '../../../../redux/complex.actions'
 type Props = {
   onAgree: (b: boolean) => void | Promise<void>
   isAgreed: boolean
+  isError?: boolean
 }
 
-export const TOS = ({ onAgree, isAgreed }: Props) => {
+export const TOS = ({ onAgree, isAgreed, isError }: Props) => {
   const [showTos, setShowTos] = useState(false)
   return (
-    <div className="flex items-center gap-1.5 text-light-secondary dark:text-dark-secondary text-sm">
-      <Checkbox
-        checked={isAgreed}
-        onChange={async (c) => {
-          onAgree(c)
-          if (c) {
-            await complexActions.recordTerms()
-          }
-        }}
-      />{' '}
-      I agree to
-      <div
-        className="font-semibold no-underline ml-2 cursor-pointer text-primary"
-        role="button"
-        onClick={() => setShowTos(true)}
-      >
-        Terms and Conditions
+    <div className="flex items-center gap-3 text-purple-500 text-sm">
+      <div className="shrink-0">
+        <Checkbox
+          checked={isAgreed}
+          isError={isError}
+          onChange={async (c) => {
+            onAgree(c)
+            if (c) {
+              await complexActions.recordTerms()
+            }
+          }}
+        />
       </div>
+      <span>
+        I agree to{' '}
+        <span
+          className="font-semibold no-underline cursor-pointer text-primary whitespace-nowrap"
+          role="button"
+          onClick={() => setShowTos(true)}
+        >
+          Terms and Conditions
+        </span>
+      </span>
       <TOSModal show={showTos} hideAgree onClose={() => setShowTos(false)} onCloseLabel="Close" />
     </div>
   )

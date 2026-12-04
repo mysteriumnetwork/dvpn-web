@@ -10,7 +10,7 @@ import { useAppSelector } from '../commons/hooks'
 import ROUTES from '../constants/routes'
 import { selectors } from '../redux/selectors'
 
-const authenticatedRoutes = [ROUTES.DASHBOARD, ROUTES.NODE_CLAIM, ROUTES.SETTINGS, ROUTES.ADMIN, ROUTES.STORYBOOK]
+const authenticatedRoutes = [ROUTES.DASHBOARD, ROUTES.NODE_CLAIM, ROUTES.SETTINGS, ROUTES.ADMIN]
 const controlledRedirectRoutes = [
   ROUTES.NEW_PASSWORD,
   ROUTES.PASSWORD_RESET,

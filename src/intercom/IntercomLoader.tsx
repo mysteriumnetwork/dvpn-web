@@ -5,12 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { useAppSelector } from '../commons/hooks'
-import { selectors } from '../redux/selectors'
 import { useEffect } from 'react'
+import { useAppSelector } from '../commons/hooks'
+import { MEDIA_QUERIES, useMediaQuery } from '../commons/media'
+import { selectors } from '../redux/selectors'
 import { initIntercom, updateIntercom } from './intercom'
-import { useMediaQuery } from 'react-responsive'
-import { media } from '../commons/media'
 
 export const IntercomLoader = () => {
   const { authenticated: loggedIn } = useAppSelector(selectors.auth)
@@ -22,7 +21,7 @@ export const IntercomLoader = () => {
     initIntercom()
   }, [loggedIn])
 
-  const isMobile = useMediaQuery(media.isMobileQuery)
+  const isMobile = useMediaQuery(MEDIA_QUERIES.mobile)
   // this is just to handle mobile view on desktop
   useEffect(() => {
     updateIntercom(isMobile ? 'mobile' : 'desktop')
