@@ -22,6 +22,16 @@ jobs:
       - name: 'Build app'
         run: yarn build
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+          cache: false
+
+      - name: 'Test go module'
+        run: |
+          ./bin/go-assets.sh
+          cd go && go vet ./... && go test ./... -v
+
   test:
     name: 'Test'
     runs-on: ubuntu-latest
@@ -43,6 +53,8 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     needs: [ build, test ]
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v4
@@ -70,6 +82,32 @@ jobs:
           files: |
             dist.tar.gz
             compatibility.json
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+          cache: false
+
+      - name: 'Publish go module ${{ github.ref_name }}'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          major="${version%%.*}"
+          if [ "$major" != "3" ]; then
+            echo "::warning::go module path is /v3, skipping go publish for $TAG"
+            exit 0
+          fi
+          go_tag="go/v$version"
+          ./bin/go-assets.sh "$TAG"
+          (cd go && go vet ./... && go test ./... -v)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898900+github-actions[bot]@users.noreply.github.com"
+          git checkout --detach
+          git add -A -f go
+          git commit -m "Go module assets for $go_tag"
+          git tag "$go_tag"
+          git push origin "refs/tags/$go_tag"
 
   triggrt-go-package:
     runs-on: ubuntu-latest

@@ -26,3 +26,8 @@ react-app-env.d.ts
 src/data
 dist.tar.gz
 CHANGELOG.md
+
+.claude
+
+/go/assets/*
+!/go/assets/.gitkeep

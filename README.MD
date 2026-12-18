@@ -54,3 +54,22 @@ Set appropriate release version (i.e. 3.0.2 at the time of writing)
 
 5. Create a pull request similar to [this one](https://github.com/mysteriumnetwork/node/pull/2720). 
 
+
+## Go module (`go/`)
+
+Tagging `X.Y.Z` also publishes the built UI as Go module `github.com/mysteriumnetwork/dvpn-web/go/v3`
+under tag `go/vX.Y.Z` (detached commit, build output never lands on `master`). Replaces `go-dvpn-web`.
+
+```shell
+go get github.com/mysteriumnetwork/dvpn-web/go/v3@v3.2.1
+```
+
+```go
+import dvpnweb "github.com/mysteriumnetwork/dvpn-web/go/v3"
+
+dvpnweb.Assets    // http.FileSystem with the UI build
+dvpnweb.Version() // dvpn-web release tag
+```
+
+Local check: `yarn build && ./bin/go-assets.sh && (cd go && go test ./...)`, then restore with
+`git clean -fdX go/assets && git checkout go/version.json go/assets/.gitkeep`.
