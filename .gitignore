@@ -28,3 +28,6 @@ dist.tar.gz
 CHANGELOG.md
 
 .claude
+
+/go/assets/*
+!/go/assets/.gitkeep
