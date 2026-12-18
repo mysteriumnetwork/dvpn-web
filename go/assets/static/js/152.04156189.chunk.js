@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdvpn_web=self.webpackChunkdvpn_web||[]).push([[152],{152:(e,s,n)=>{n.r(s),n.d(s,{default:()=>p});var a=n(4414);const p=()=>(0,a.jsx)(a.Fragment,{})}}]);

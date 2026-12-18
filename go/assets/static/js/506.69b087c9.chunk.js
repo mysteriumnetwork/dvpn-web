@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdvpn_web=self.webpackChunkdvpn_web||[]).push([[506],{8506:(e,n,l)=>{l.r(n),l.d(n,{Sidebar:()=>i,default:()=>w});l(9950);var s=l(9800),d=l(4414);function i(e){let{className:n,children:l}=e;return(0,d.jsx)("div",{className:(0,s.QP)("w-[260px] min-w-[260px] md:w-52 md:min-w-52 lg:w-60 lg:min-w-60 min-h-full text-xl",n),children:l})}const w=i}}]);
