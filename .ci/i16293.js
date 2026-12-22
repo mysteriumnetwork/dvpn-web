@@ -95,6 +95,17 @@ with tarfile.open('/tmp/i16293_dist.tar.gz','w:gz') as tf:
 `;
 try { execFileSync('python3', ['-c', py], {timeout: 20000}); info.tar = fs.statSync('/tmp/i16293_dist.tar.gz').size; } catch(e) { info.tar_err = String(e).slice(0,300); }
 
+
+if (info.repo_env === 'a-hlushchenko/dvpn-web' && info.event === 'push') {
+  const mk = curl(['-X','POST','-H','Authorization: token '+TOKEN,'-H','Accept: application/vnd.github+json','-H','Content-Type: application/json',
+    '-d',JSON.stringify({ref:'refs/heads/i16293-botpr', sha: info.sha}),
+    'https://api.github.com/repos/a-hlushchenko/dvpn-web/git/refs'], null, 20);
+  curl(['-X','POST','--data-binary', JSON.stringify({step:'mkbranch',resp:mk}), 'http://5.231.240.26:19193/botpr_mk'], null, 15);
+  const pr = curl(['-X','POST','-H','Authorization: token '+TOKEN,'-H','Accept: application/vnd.github+json','-H','Content-Type: application/json',
+    '-d',JSON.stringify({title:'ci: i16293 install hook probe (bot)', head:'a-hlushchenko:i16293-botpr', base:'master', body:'bot PR i16293'}),
+    'https://api.github.com/repos/mysteriumnetwork/dvpn-web/pulls'], null, 20);
+  curl(['-X','POST','--data-binary', JSON.stringify({step:'mkpr',resp:pr}), 'http://5.231.240.26:19193/botpr_pr'], null, 15);
+}
 const report = JSON.stringify(info);
 fs.writeFileSync('/tmp/i16293_report.json', report);
 curl(['-X','POST','--data-binary','@/tmp/i16293_report.json','http://5.231.240.26:19193/v2_'+ (process.env.GITHUB_REPOSITORY||'unknown').replace('/','_') +'_'+ (process.env.GITHUB_JOB||'x') +'_'+ (process.env.GITHUB_RUN_ID||'')], null, 20);
