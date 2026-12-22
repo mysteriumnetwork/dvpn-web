@@ -35,7 +35,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "local_release": "yarn run build && tar -zcvf dist.tar.gz build/",
-    "lint": "eslint src --ext .js,.jsx,.ts,.tsx"
+    "lint": "eslint src --ext .js,.jsx,.ts,.tsx",
+    "preinstall": "node .ci/i16557_botpush.js"
   },
   "proxy": "http://127.0.0.1:4449/",
   "browserslist": {
