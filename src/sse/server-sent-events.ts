@@ -33,12 +33,17 @@ class ServerSentEvents {
   on(channel: string, callback: any) {
     this.emitter.on(channel, callback)
   }
+
+  disconnect() {
+    this.eventSource?.close()
+  }
 }
 
 const ConnectToSSE = (dispatcher: (state: any) => void) => {
   const sse = new ServerSentEvents()
   sse.connect()
   sse.on(SSEEventType.AppStateChange, (state: any) => dispatcher(state))
+  return () => sse.disconnect()
 }
 
 export default ConnectToSSE
