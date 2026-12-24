@@ -54,7 +54,7 @@ export const StateInitializer = ({ children }: Props) => {
     if (!loggedIn) {
       return
     }
-    ConnectToSSE((state: AppState) => actions.sseAppStateStateChanged(state))
+    return ConnectToSSE((state: AppState) => actions.sseAppStateStateChanged(state))
   }, [loggedIn])
 
   useEffect(() => {
