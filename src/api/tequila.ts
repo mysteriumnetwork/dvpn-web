@@ -10,6 +10,7 @@ import { DEFAULT_PASSWORD, DEFAULT_USERNAME } from '../constants/defaults'
 import qs from 'qs'
 import { AxiosInstance } from 'axios'
 import errorInterceptors from './error.interceptors'
+import { handleExpiredSession } from './session.interceptor'
 
 const buildAxios = (): AxiosInstance => {
   const instance = new TequilapiClientFactory(
@@ -26,6 +27,7 @@ const buildAxios = (): AxiosInstance => {
   }, errorInterceptors.buildLogError('request'))
 
   instance.interceptors.response.use((response) => response, errorInterceptors.buildLogError('response'))
+  instance.interceptors.response.use((response) => response, handleExpiredSession)
 
   return instance
 }
